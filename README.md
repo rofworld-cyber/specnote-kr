@@ -5,6 +5,7 @@
 사람이 그대로 수집·인용할 수 있도록 공개한 정적 사이트입니다.
 
 - 배포 주소: https://rofworld-cyber.github.io/specnote-kr/
+- 배포 방식: GitHub Pages(legacy, `https_enforced`), **소스 브랜치 `gh-pages` 루트(`/`)**. `main`과 같은 내용을 유지하며, 글을 갱신할 때는 `main`과 `gh-pages` 두 브랜치 모두 push해야 배포에 반영됩니다.
 - 원본 채널(국문): https://urpapa.tistory.com/
 - 유튜브: https://www.youtube.com/@specnote-review
 - 글로벌(영문): https://specandworthlab.blogspot.com/
