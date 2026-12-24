@@ -13,7 +13,7 @@
 ## 구조
 
 ```
-index.html                  홈 — 최신 글 3편, 카테고리별 글 목록, Organization/WebSite JSON-LD
+index.html                  홈 — 최신 글 4편, 카테고리별 글 목록, Organization/WebSite JSON-LD
 robots.txt                  모든 크롤러 허용 + AI 검색봇(OAI-SearchBot·ChatGPT-User·PerplexityBot·
                             Claude-SearchBot·Google-Extended·Googlebot·Bingbot·Amazonbot) 명시 Allow + Sitemap
 sitemap.xml                 홈 + 게시 글 URL, lastmod
@@ -26,6 +26,7 @@ posts/<slug>/index.html     개별 글 — TL;DR, 비교표, FAQ(Article + FAQPa
 
 | 글 | 원본(티스토리) | 기준일 |
 | --- | --- | --- |
+| `posts/openai-sound-generation-chatgpt-codex-guide/` | https://urpapa.tistory.com/20 | 2026-12-25 |
 | `posts/dishwasher-detergent-cost-guide/` | https://urpapa.tistory.com/19 | 2026-12-24 |
 | `posts/air-purifier-filter-cost-guide/` | https://urpapa.tistory.com/18 | 2026-12-24 |
 | `posts/claude-opus-5-6-higgsfield-mcp-guide/` | https://urpapa.tistory.com/17 | 2026-12-24 |

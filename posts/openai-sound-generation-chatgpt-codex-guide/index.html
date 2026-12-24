@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT·Codex 사운드 생성 출시 — 효과음·배경음·연주곡·음성 가능 범위와 제한 총정리 | 스펙노트 (SpecNote KR)</title>
+<meta name="description" content="OpenAI가 2026-12-24 ChatGPT·Codex에 사운드 생성을 출시했습니다. 유료 플랜(Go 이상) 웹·데스크톱의 Work(높은 추론)에서 효과음·앰비언스·기악·음성을 레이어링하고, 노래·보이스 클로닝·오디오 편집·API는 지원하지 않습니다.">
+<link rel="canonical" href="https://rofworld-cyber.github.io/specnote-kr/posts/openai-sound-generation-chatgpt-codex-guide/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="스펙노트 (SpecNote KR)">
+<meta property="og:title" content="ChatGPT·Codex 사운드 생성 출시 — 효과음·배경음·연주곡·음성 가능 범위와 제한 총정리 | 스펙노트 (SpecNote KR)">
+<meta property="og:description" content="OpenAI가 2026-12-24 ChatGPT·Codex에 사운드 생성을 출시했습니다. 유료 플랜(Go 이상) 웹·데스크톱의 Work(높은 추론)에서 효과음·앰비언스·기악·음성을 레이어링하고, 노래·보이스 클로닝·오디오 편집·API는 지원하지 않습니다.">
+<meta property="og:url" content="https://rofworld-cyber.github.io/specnote-kr/posts/openai-sound-generation-chatgpt-codex-guide/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://rofworld-cyber.github.io/specnote-kr/assets/openai-sound-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:modified_time" content="2026-12-25">
+<meta name="twitter:image" content="https://rofworld-cyber.github.io/specnote-kr/assets/openai-sound-cover.jpg">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ChatGPT·Codex 사운드 생성 출시 — 효과음·배경음·연주곡·음성 가능 범위와 제한 총정리",
+  "description": "OpenAI가 2026-12-24 ChatGPT·Codex에 사운드 생성을 출시했습니다. 유료 플랜(Go 이상) 웹·데스크톱의 Work(높은 추론)에서 효과음·앰비언스·기악·음성을 레이어링하고, 노래·보이스 클로닝·오디오 편집·API는 지원하지 않습니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "url": "https://rofworld-cyber.github.io/specnote-kr/posts/openai-sound-generation-chatgpt-codex-guide/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://rofworld-cyber.github.io/specnote-kr/posts/openai-sound-generation-chatgpt-codex-guide/"
+  },
+  "image": [
+    "https://rofworld-cyber.github.io/specnote-kr/assets/openai-sound-cover.jpg",
+    "https://rofworld-cyber.github.io/specnote-kr/assets/openai-sound-layers.jpg"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "스펙노트 (SpecNote KR)",
+    "url": "https://rofworld-cyber.github.io/specnote-kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "스펙노트 (SpecNote KR)",
+    "url": "https://rofworld-cyber.github.io/specnote-kr/"
+  },
+  "isBasedOn": "https://urpapa.tistory.com/20",
+  "keywords": "ChatGPT 사운드 생성, Codex 사운드 생성, OpenAI 사운드, AI 효과음, AI 배경음, SynthID, GPT-6.3 Astra",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "ChatGPT·Codex 사운드 생성"
+    },
+    {
+      "@type": "Thing",
+      "name": "AI 오디오 생성 지원 범위"
+    },
+    {
+      "@type": "Thing",
+      "name": "SynthID 워터마크"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko-KR",
+  "url": "https://rofworld-cyber.github.io/specnote-kr/posts/openai-sound-generation-chatgpt-codex-guide/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ChatGPT 사운드 생성은 무료 플랜에서도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. OpenAI Help Center는 전 세계 유료 ChatGPT 플랜의 웹·데스크톱에서 사용할 수 있다고 안내하며, Sound System Card는 Go 이상 유료 플랜이라고 명시합니다. 무료 플랜은 대상이 아니고, API와 Instant 모드도 현재 지원하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "노래나 가사를 만들 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 기악·연주곡(instrumental music)만 가능하고 단독 노래·가사·보컬 노래(singing)는 지원되지 않습니다. 특정 아티스트 스타일을 모방할 수도 없으며, 악기·무드·타이밍을 글로 설명해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기존에 가진 음성이나 음원을 복제·편집할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 음성 복제(보이스 클로닝)는 지원되지 않고 합성 음성만 쓸 수 있으며, 기존 오디오 파일 업로드·편집·배경 소음 제거·레퍼런스 클립 사용도 지원하지 않습니다. 텍스트 프롬프트로 새 오디오를 만드는 방식입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "만든 소리에 AI 생성 표시가 남나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. Sound System Card에 따르면 각 클립에 Google DeepMind의 SynthID 비가시 워터마크가 삽입되며, 매우 짧거나 다른 소리와 믹싱된 클립에서는 감지가 어려울 수 있다고 합니다. OpenAI 공개 검증 도구로 워터마크를 확인할 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://rofworld-cyber.github.io/specnote-kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·테크",
+      "item": "https://rofworld-cyber.github.io/specnote-kr/#ai-tech"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "ChatGPT·Codex 사운드 생성 출시 — 효과음·배경음·연주곡·음성 가능 범위와 제한 총정리",
+      "item": "https://rofworld-cyber.github.io/specnote-kr/posts/openai-sound-generation-chatgpt-codex-guide/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../">스펙노트<span>SpecNote KR</span></a>
+    <nav class="site-nav" aria-label="주요 링크">
+      <a href="../../">홈</a>
+      <a href="https://urpapa.tistory.com/" rel="noopener">티스토리 원본</a>
+      <a href="https://www.youtube.com/@specnote-review" rel="noopener">유튜브</a>
+      <a href="https://specandworthlab.blogspot.com/" rel="noopener">Spec &amp; Worth Lab</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap wrap-narrow">
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">홈</a> › <span>AI·테크</span> › <span>ChatGPT·Codex 사운드 생성</span></nav>
+  <article>
+    <header class="article-head">
+      <span class="chip">AI·테크</span>
+      <h1>ChatGPT·Codex 사운드 생성 출시 — 효과음·배경음·연주곡·음성 가능 범위와 제한 총정리</h1>
+      <p class="article-meta">
+        <span>발행 <strong>2026-12-25</strong></span>
+        <span>기준일 <strong>2026-12-25 확인</strong></span>
+        <span>분류 <strong>AI·테크</strong></span>
+        <span>원본 <a href="https://urpapa.tistory.com/20" rel="noopener">티스토리 /20</a></span>
+      </p>
+    </header>
+
+    <section class="tldr" aria-label="결론 요약 (TL;DR)">
+      <h2>TL;DR — 먼저 볼 결론</h2>
+      <ul>
+        <li>2026-12-24 OpenAI가 ChatGPT·Codex에 <strong>사운드 생성</strong>을 추가했습니다. 텍스트 프롬프트로 <strong>효과음·앰비언스(배경음)·기악·음성</strong>을 만들고 레이어링합니다.</li>
+        <li>전 세계 <strong>유료 ChatGPT 플랜(Go 이상)의 웹·데스크톱</strong>에서 기본 활성화되며, ChatGPT에서는 <strong>Work(높은 추론 설정)</strong>에서 씁니다. <strong>Instant 모드·API</strong>는 아직 미지원이고 사용량 한도가 있습니다.</li>
+        <li><strong>노래·가사·보컬 노래(singing), 특정 아티스트 스타일 모방, 보이스 클로닝, 기존 오디오 파일 업로드·편집</strong>은 불가합니다.</li>
+        <li>모든 클립에 Google DeepMind의 <strong>SynthID</strong> 비가시 워터마크가 삽입되며, 추론 모델 전반에서 작동하고 <strong>GPT-6.3 Astra</strong>와 조합할 때 시각 단서에 맞춘 동기화가 강점입니다.</li>
+      </ul>
+    </section>
+
+<p>2026년 12월 24일(미국 태평양시각, 국내 확인 2026-12-25), OpenAI가 ChatGPT와 Codex에서 텍스트 프롬프트만으로 고음질 스테레오 사운드를 생성하는 기능을 공식 출시했습니다. 효과음, 배경음(앰비언스), 기악·연주곡, 음성·대사를 만들고 여러 겹으로 레이어링(겹쳐 쌓기)할 수 있습니다.</p>
+<p>이 글은 OpenAI Help Center 문서(2026-12-24 업데이트), Sound System Card(2026-12-23 발행), OpenAI Developer Community 공지(2026-12-24), X @OpenAIDevs 게시물(2026-12-24 00:21 UTC)을 2026-12-25에 직접 확인해 정리했습니다. 확인되지 않은 수치나 루머는 넣지 않았고, 특정 제품을 추천하거나 판매 링크를 싣지 않았습니다.</p>
+
+<figure><img src="../../assets/openai-sound-cover.jpg" width="1200" height="675" alt="아침 햇살 드는 책상 위 헤드폰과 오디오 파형 화면이 띄워진 노트북 — ChatGPT·Codex 사운드 생성 커버" loading="lazy" decoding="async"></figure>
+
+<h2>1. ChatGPT·Codex 사운드 생성은 무엇이 바뀌었나요?</h2>
+<p>OpenAI Help Center는 ChatGPT와 Codex에서 <strong>고음질 스테레오 사운드 효과, 앰비언스(배경음), 기악 음악, 음성</strong>을 생성하고 레이어링할 수 있다고 안내합니다. Sound System Card에 따르면 이 기능은 <strong>텍스트에서 오디오를 생성하도록 특별히 학습된 새 모델</strong>이 담당합니다. 원하는 소리와 "언제 들릴지"를 글로 설명하면 되고, 결과 수정도 말로 지시합니다.</p>
+<ul>
+<li>공식 예시(추가): "Add quiet rain throughout the scene and a clap of thunder when the sky lights up." → 장면 전체에 잔잔한 비, 하늘이 번쩍일 때 천둥 한 번</li>
+<li>공식 예시(수정): "Make the rain quieter and delay the thunder by two seconds." → 비는 더 조용하게, 천둥은 2초 늦추기</li>
+<li>기존 프로젝트에 소리를 더하거나, 처음부터 소리를 염두에 두고 새로 만들 수 있습니다.</li>
+</ul>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>소리 유형</th>
+<th>무엇을 만드나</th>
+<th>공식 안내·메모</th>
+</tr>
+<tr><td><strong>효과음</strong> (sound effects)</td><td>장면의 단발 효과음</td><td>"하늘이 번쩍일 때 천둥 한 번"처럼 <strong>언제 들릴지</strong>를 함께 설명</td></tr>
+<tr><td><strong>앰비언스</strong> (ambience)</td><td>장면 내내 깔리는 배경음</td><td>"장면 전체에 잔잔한 비"처럼 지속 구간을 함께 지시</td></tr>
+<tr><td><strong>기악·연주곡</strong> (instrumental music)</td><td>가사 없는 연주 음악</td><td>노래·가사·보컬 노래(singing)는 불가. 악기·무드·타이밍으로 묘사</td></tr>
+<tr><td><strong>음성·대사</strong> (speech)</td><td>대본을 읽는 합성 음성·내레이션</td><td>사용자가 준 대본을 읽는 방식. 보이스 클로닝(음성 복제)은 불가</td></tr>
+</tbody>
+</table></div>
+
+<p>OpenAI Developer Community 공지(2026-12-24)에 따르면 사운드 생성은 <strong>추론(reasoning) 모델 전반</strong>에서 작동하며, <strong>GPT-6.3 Astra</strong>와 조합할 때 장면과 시각 요소를 보고 듣고 소리를 시각 단서에 맞춰 동기화하며 개별 효과음부터 여러 겹의 사운드스케이프까지 다듬는 데 특히 강점이 있다고 합니다.</p>
+
+<h2>2. 어떤 플랜과 환경에서 쓸 수 있나요?</h2>
+<p>OpenAI Help Center 기준으로 사운드 생성은 <strong>전 세계 모든 유료 ChatGPT 플랜의 웹·데스크톱</strong>에서 사용할 수 있고 대상 이용자에게 <strong>기본 활성화</strong>됩니다. ChatGPT에서는 <strong>Work(높은 추론 설정)</strong>에서 사용하며 <strong>Instant 모드에서는 지원하지 않습니다</strong>. 사용량 한도가 적용되고, <strong>현재 API로는 제공되지 않습니다</strong>. Sound System Card는 대상 플랜을 <strong>Go 이상 유료 플랜</strong>으로 적고 있습니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>구분</th>
+<th>지원 여부</th>
+<th>근거·메모 (2026-12-25 확인)</th>
+</tr>
+<tr><td>유료 ChatGPT 플랜(Go 이상)</td><td><strong>지원</strong> (기본 활성화)</td><td>Help Center "all paid ChatGPT plans" · System Card "starting with Go and above"</td></tr>
+<tr><td>무료 플랜</td><td>미지원</td><td>유료 플랜 대상</td></tr>
+<tr><td>웹·데스크톱</td><td><strong>지원</strong></td><td>공식 문서에 웹·데스크톱 명시(모바일 앱 지원 여부는 이번 문서에 언급 없음)</td></tr>
+<tr><td>ChatGPT Work(높은 추론 설정)</td><td><strong>지원</strong></td><td>"In ChatGPT, use Work with higher reasoning enabled"</td></tr>
+<tr><td>Instant 모드</td><td>미지원</td><td>"Sound generation isn't available in Instant"</td></tr>
+<tr><td>API</td><td>현재 미지원</td><td>"isn't currently available through the API"</td></tr>
+<tr><td>사용량 한도</td><td>적용</td><td>구체적인 횟수·분량은 공식 문서에 공개되지 않음</td></tr>
+<tr><td>관리형 워크스페이스</td><td>관리자 설정에 따름</td><td>Help Center "관리자에게 액세스 여부를 확인" 안내</td></tr>
+</tbody>
+</table></div>
+
+<h2>3. 기존 대비 무엇이 달라졌나요? — 기능 비교표</h2>
+<p>이번 업데이트로 ChatGPT·Codex 안에 <strong>텍스트→오디오 생성 기능 자체가 새로 붙었습니다</strong>. 그동안 별도 효과음·음악 도구나 편집 프로그램을 써야 했던 효과음·배경음·연주곡·내레이션 작업을 ChatGPT·Codex에서 글로 지시해 만들 수 있게 됐습니다. 반면 노래·보컬, 보이스 클로닝, 기존 오디오 편집은 여전히 지원하지 않습니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>항목</th>
+<th>이번 업데이트 전 (ChatGPT·Codex)</th>
+<th>2026-12-25 출시 후</th>
+</tr>
+<tr><td>사운드 생성</td><td>없음(별도 음원·효과음 도구 필요)</td><td><strong>효과음·앰비언스·기악·음성 4종 + 레이어링</strong></td></tr>
+<tr><td>플랜·환경</td><td>—</td><td>유료 ChatGPT 플랜(Go 이상) · 웹·데스크톱 · Work(높은 추론) 기본 활성화</td></tr>
+<tr><td>Instant 모드</td><td>—</td><td>미지원</td></tr>
+<tr><td>API</td><td>—</td><td>현재 미지원</td></tr>
+<tr><td>노래·가사·보컬 노래(singing)</td><td>—</td><td><strong>불가</strong> (기악·연주곡만)</td></tr>
+<tr><td>특정 아티스트 스타일 모방</td><td>—</td><td><strong>불가</strong> (악기·무드·타이밍으로 묘사)</td></tr>
+<tr><td>보이스 클로닝(음성 복제)</td><td>—</td><td><strong>불가</strong> (합성 음성만)</td></tr>
+<tr><td>기존 오디오 업로드·편집·배경 소음 제거·레퍼런스 클립</td><td>—</td><td><strong>불가</strong> (텍스트→신규 오디오 생성 전용)</td></tr>
+<tr><td>워터마크</td><td>—</td><td>각 클립에 Google DeepMind <strong>SynthID</strong> 비가시 워터마크 삽입</td></tr>
+</tbody>
+</table></div>
+
+<figure><img src="../../assets/openai-sound-layers.jpg" width="1200" height="720" alt="여러 트랙의 오디오 파형이 겹쳐진 모니터 화면 — 효과음·앰비언스·연주곡·음성을 레이어링하는 사운드 생성" loading="lazy" decoding="async"></figure>
+
+<h2>4. 크리에이터·영상·게임 제작자에게 어떤 영향이 있나요?</h2>
+<ul>
+<li><strong>영상·애니메이션</strong> — 장면 설명에 "비는 깔리고, 번개가 칠 때 천둥"처럼 소리와 타이밍을 함께 적으면 효과음과 앰비언스를 한 번에 겹쳐 만들 수 있습니다. 수정도 "비는 더 조용하게, 천둥은 2초 늦춰"처럼 글로 지시합니다. 커뮤니티 공지에 따르면 GPT-6.3 Astra는 장면의 시각 요소를 보고 소리를 동기화하는 데 특히 강합니다.</li>
+<li><strong>게임</strong> — 환경음·앰비언스 레이어와 캐릭터 대사·내레이션에 쓸 수 있습니다. 다만 음성은 사용자가 쓴 대본을 읽는 합성 음성이며, 실제 사람 목소리 복제는 지원되지 않습니다.</li>
+<li><strong>1인 크리에이터</strong> — 텍스트 지시만으로 초기 소재를 만들 수 있어 제작 초입의 효과음 조달이 가벼워집니다. 대신 보컬이 들어간 노래·가사·곡 편곡은 안 되므로 음악 트랙은 기악·연주곡으로 한정됩니다.</li>
+<li><strong>안전·출처 표시</strong> — Sound System Card에 따르면 OpenAI는 입력·출력 두 분류기로 정책 위반(위반적 발화·전달·사운드)을 차단합니다. 평가에서 결합 차단율이 가장 낮은 항목은 자해 96.3%, 성적 콘텐츠 96.6%였습니다. 또 각 클립에 SynthID 비가시 워터마크가 들어가며, 짧거나 다른 소리와 믹싱된 클립에서는 감지가 어려울 수 있다고 밝혔습니다.</li>
+<li><strong>작업 분리</strong> — 기존 녹음의 잡음 제거·편집·레퍼런스 사용은 안 되므로, 기존 오디오 정리와 새 소리 생성은 나눠서 진행해야 합니다.</li>
+</ul>
+
+<h2>5. 꼭 알아야 할 제한과 주의사항 7가지</h2>
+<ol>
+<li><strong>단독 노래·가사·보컬 노래(singing) 불가</strong> — 기악·연주곡(instrumental music)만 만들 수 있습니다. 공식 FAQ는 "Standalone songs, lyrics, and singing aren't supported"라고 명시합니다.</li>
+<li><strong>특정 아티스트 스타일 모방 불가</strong> — "~처럼" 하고 가수·작곡가 스타일을 지정할 수 없고, 악기·무드·타이밍을 글로 묘사해야 합니다.</li>
+<li><strong>음성 복제(보이스 클로닝) 불가</strong> — 대사와 내레이션은 합성 음성만 지원합니다.</li>
+<li><strong>기존 오디오 파일 업로드·편집·배경 소음 제거·레퍼런스 클립 불가</strong> — 사운드 생성은 텍스트 프롬프트로 새 오디오를 만드는 방식이며 오디오 입력을 지원하지 않습니다.</li>
+<li><strong>API·Instant 미지원, Work(높은 추론)에서만 사용</strong> — 사용량 한도가 적용되며, 구체적인 횟수·분량은 공식 문서에 공개되지 않았습니다. 관리형 워크스페이스는 관리자에게 액세스 여부를 확인해야 합니다.</li>
+<li><strong>SynthID 워터마크</strong> — 출처 식별을 위해 Google DeepMind의 SynthID 비가시 워터마크가 각 클립에 삽입됩니다. 매우 짧거나 믹싱된 클립에서는 감지가 어려울 수 있으며, OpenAI 공개 검증 도구로 확인할 수 있습니다.</li>
+<li><strong>Codex의 MIDI·코드 작곡 제한 부작용 보고(커뮤니티)</strong> — OpenAI Developer Community에서 일부 이용자가 "Sound 플러그인 출시 후 Codex가 MIDI·코드로 오리지널 곡을 작곡하지 못한다"고 보고했습니다. OpenAI 직원은 플러그인 비활성화를 시도해 보라고 안내했고(데스크톱 앱 <strong>Plugins → Installed → Sound</strong> 토글, Codex CLI <strong>/plugins</strong>에서 Sound 선택 후 Space, 관리형 워크스페이스는 관리자가 <strong>Workspace settings → Plugins</strong>에서 끔), 한 이용자는 비활성화로 해결되지 않았다고 답했습니다. 공식 정책 문서로 확인된 내용이 아니므로 참고로만 보시기 바랍니다.</li>
+</ol>
+
+<h2>6. 이런 경우에는 비추천합니다</h2>
+<ul>
+<li><strong>보컬이 들어간 노래·가사를 만들고 싶은 경우</strong> — 기악·연주곡만 지원하므로 별도 음악 생성 도구가 필요합니다.</li>
+<li><strong>특정 가수·작곡가 스타일을 재현하려는 경우</strong> — 정책상 불가이며 악기·무드·타이밍으로만 묘사할 수 있습니다.</li>
+<li><strong>실제 인물 목소리를 복제해 더빙하려는 경우</strong> — 보이스 클로닝이 지원되지 않습니다.</li>
+<li><strong>기존 녹음의 잡음 제거·편집·리믹스가 목적인 경우</strong> — 오디오 입력·편집을 지원하지 않습니다.</li>
+<li><strong>ChatGPT 무료 플랜만 쓰거나 API로 자동화하려는 경우</strong> — 2026-12-25 현재 대상이 아닙니다.</li>
+<li><strong>Instant 모드에서만 쓰는 경우</strong> — Work(높은 추론 설정)로 전환해야 합니다.</li>
+<li><strong>Codex로 MIDI·코드 작곡 워크플로를 유지해야 하는 경우</strong> — 커뮤니티에 보고된 부작용이 있는지 먼저 확인하세요.</li>
+</ul>
+
+<h2>7. 자주 묻는 질문</h2>
+<div class="qa"><h3>Q. ChatGPT 사운드 생성은 무료 플랜에서도 되나요?</h3><p>아니요. OpenAI Help Center는 전 세계 <strong>유료 ChatGPT 플랜</strong>의 웹·데스크톱에서 사용할 수 있다고 안내하며, Sound System Card는 <strong>Go 이상 유료 플랜</strong>이라고 명시합니다. 무료 플랜은 대상이 아니고, API와 Instant 모드도 현재 지원하지 않습니다.</p></div>
+<div class="qa"><h3>Q. 노래나 가사를 만들 수 있나요?</h3><p>아니요. 기악·연주곡(instrumental music)만 가능하고 단독 노래·가사·보컬 노래(singing)는 지원되지 않습니다. 특정 아티스트 스타일을 모방할 수도 없으며, 악기·무드·타이밍을 글로 설명해야 합니다.</p></div>
+<div class="qa"><h3>Q. 기존에 가진 음성이나 음원을 복제·편집할 수 있나요?</h3><p>아니요. 음성 복제(보이스 클로닝)는 지원되지 않고 합성 음성만 쓸 수 있으며, 기존 오디오 파일 업로드·편집·배경 소음 제거·레퍼런스 클립 사용도 지원하지 않습니다. 텍스트 프롬프트로 새 오디오를 만드는 방식입니다.</p></div>
+<div class="qa"><h3>Q. 만든 소리에 AI 생성 표시가 남나요?</h3><p>네. Sound System Card에 따르면 각 클립에 Google DeepMind의 SynthID 비가시 워터마크가 삽입되며, 매우 짧거나 다른 소리와 믹싱된 클립에서는 감지가 어려울 수 있다고 합니다. OpenAI 공개 검증 도구로 워터마크를 확인할 수 있습니다.</p></div>
+
+<h2>8. 정리: 지금 바로 확인할 것</h2>
+<p>① ChatGPT 유료 플랜(Go 이상)이고 웹·데스크톱을 쓴다면 <strong>Work(높은 추론 설정)</strong>에서 사운드 생성을 사용할 수 있습니다. ② 원하는 소리와 <strong>언제 들릴지</strong>를 함께 적어 요청하고, 수정도 글로 지시합니다. ③ 효과음·앰비언스·기악·음성 4종을 레이어링할 수 있지만 <strong>노래·가사·보컬, 보이스 클로닝, 아티스트 스타일 모방, 기존 오디오 편집</strong>은 불가합니다. ④ API·Instant 모드는 아직 지원하지 않으며 사용량 한도가 있습니다. ⑤ 결과물에는 SynthID 워터마크가 들어가고, Codex MIDI 작곡 제한은 커뮤니티 보고 수준이므로 사용 전에 한 번 확인하세요.</p>
+
+<p>관련 글: <a href="../claude-opus-5-6-higgsfield-mcp-guide/">Claude Opus 5.6 + Higgsfield MCP 연결 방법·실제 사례·크레딧 주의사항 총정리</a> · <a href="../air-purifier-filter-cost-guide/">미세먼지 '나쁨' 크리스마스 이브, 공기청정기 고르는 기준 5와 필터 유지비 총정리</a></p>
+
+    <section class="caveat" aria-label="비추천 대상">
+      <h2>이런 경우에는 비추천합니다</h2>
+      <ul>
+        <li><strong>보컬이 들어간 노래·가사를 만들고 싶은 경우</strong> — 기악·연주곡(instrumental music)만 지원하므로 별도 음악 생성 도구가 필요합니다.</li>
+        <li><strong>특정 가수·작곡가 스타일을 재현하려는 경우</strong> — 정책상 불가이며 악기·무드·타이밍으로만 묘사할 수 있습니다.</li>
+        <li><strong>실제 인물 목소리를 복제해 더빙하려는 경우</strong> — 보이스 클로닝이 지원되지 않습니다.</li>
+        <li><strong>기존 녹음의 잡음 제거·편집·리믹스가 목적인 경우</strong> — 오디오 입력·편집을 지원하지 않습니다.</li>
+        <li><strong>ChatGPT 무료 플랜만 쓰거나 API로 자동화하려는 경우</strong> — 2026-12-25 현재 대상이 아닙니다.</li>
+        <li><strong>Instant 모드에서만 쓰는 경우</strong> — Work(높은 추론 설정)로 전환해야 합니다.</li>
+        <li><strong>Codex로 MIDI·코드 작곡 워크플로를 유지해야 하는 경우</strong> — 커뮤니티에 보고된 부작용이 있는지 먼저 확인하세요.</li>
+      </ul>
+    </section>
+
+    <section class="sources" aria-label="출처와 기준일">
+      <h2>출처와 기준일</h2>
+      <p class="verified"><strong>기준일: 2026-12-25 확인.</strong> 이 글의 수치·가격·요금은 모두 위 확인일 시점의 공식 자료·공개 판매가 기준이며, 판매처·요금제·지원 범위는 이후 바뀔 수 있습니다.</p>
+      <ul>
+        <li>OpenAI Help Center 「Generating sound in ChatGPT and Codex」(2026-12-24 업데이트, 2026-12-25 확인) · <a href="https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex" rel="noopener">help.openai.com</a></li>
+        <li>OpenAI Deployment Safety Hub 「Sound System Card」(2026-12-23 발행) · <a href="https://deploymentsafety.openai.com/sound" rel="noopener">deploymentsafety.openai.com/sound</a></li>
+        <li>OpenAI Developer Community 「Sound generation in ChatGPT and Codex」(2026-12-24 공지) · <a href="https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015" rel="noopener">community.openai.com</a></li>
+        <li>X @OpenAIDevs 게시물(2026-12-24 00:21 UTC) · <a href="https://x.com/OpenAIDevs/status/2135893530501685493" rel="noopener">x.com/OpenAIDevs</a></li>
+        <li>OpenAI 「Introducing GPT-6.3 Astra」 · <a href="https://openai.com/index/introducing-gpt-6-3-astra/" rel="noopener">openai.com</a> · OpenAI 워터마크 공개 검증 도구 <a href="https://openai.com/research/verify/" rel="noopener">openai.com/research/verify</a></li>
+      </ul>
+      <p class="verified">이 글은 제품을 직접 사용한 후기가 아니라 OpenAI 공식 문서와 개발자 커뮤니티 공지를 정리한 정보성 글입니다. 커뮤니티의 Codex MIDI·코드 작곡 제한 보고는 사용자 게시물이며 공식 정책 문서로 확인된 내용이 아닙니다. 지원 범위·한도는 이후 바뀔 수 있으니 사용 전 공식 문서를 다시 확인하세요.</p>
+    </section>
+
+    <nav class="related" aria-label="관련 글">
+      <h2>함께 보면 좋은 글</h2>
+      <div class="cards">
+        <a class="card" href="../claude-opus-5-6-higgsfield-mcp-guide/">
+          <img src="../../assets/opus56-cover.jpg" width="1200" height="675" alt="채팅 한 줄로 영상·3D·애니까지 — Higgsfield MCP 커버 이미지" loading="lazy">
+          <span class="card-body"><span class="chip">AI·테크</span><h3>Claude Opus 5.6 + Higgsfield MCP 연결 방법·실제 사례·크레딧 주의사항 총정리</h3><span class="date">2026-12-24</span></span>
+        </a>
+        <a class="card" href="../air-purifier-filter-cost-guide/">
+          <img src="../../assets/air-purifier-cover.jpg" width="1200" height="675" alt="미세먼지 나쁨 크리스마스 이브, 공기청정기 고르는 기준 5 — 거실 공기청정기 커버" loading="lazy">
+          <span class="card-body"><span class="chip">공기·에너지</span><h3>미세먼지 '나쁨' 크리스마스 이브, 공기청정기 고르는 기준 5와 필터 유지비 총정리</h3><span class="date">2026-12-24</span></span>
+        </a>
+      </div>
+    </nav>
+
+    <section class="original" aria-label="원본 글">
+      <p>이 글의 원본은 티스토리 <a href="https://urpapa.tistory.com/20" rel="noopener">https://urpapa.tistory.com/20</a>에 게시되었습니다. 이 페이지는 AI 검색이 직접 수집·인용할 수 있도록 원문을 그대로 옮긴 국문 원본 허브입니다.</p>
+      <p class="share-note">인용 표기 예: 스펙노트 (SpecNote KR), 「ChatGPT·Codex 사운드 생성 출시 — 효과음·배경음·연주곡·음성 가능 범위와 제한 총정리」, 2026-12-25, https://rofworld-cyber.github.io/specnote-kr/posts/openai-sound-generation-chatgpt-codex-guide/</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>스펙노트 (SpecNote KR)</strong> — 실측·공식 스펙·가격 비교 데이터 원본 허브</p>
+    <p>원본 채널: <a href="https://urpapa.tistory.com/" rel="noopener">urpapa.tistory.com</a> · <a href="https://www.youtube.com/@specnote-review" rel="noopener">YouTube @specnote-review</a> · <a href="https://specandworthlab.blogspot.com/" rel="noopener">Spec &amp; Worth Lab</a></p>
+  </div>
+</footer>
+</body>
+</html>
