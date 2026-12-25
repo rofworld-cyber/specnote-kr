@@ -277,6 +277,143 @@ td b, th b { font-weight: 700; }
   th, td { padding: 8px 9px; }
   table { font-size: 0.86rem; }
   .site-nav { gap: 12px; }
+  .search-box { padding: 12px 12px 10px; }
+  .hub-head h2 { font-size: 1.18rem; }
+  .cat-btn { padding: 7px 12px; font-size: 0.86rem; }
+}
+
+/* home: #번호·키워드 실시간 검색 허브 */
+.hub { padding-bottom: 8px; }
+.search-box {
+  margin: 22px 0 0;
+  padding: 14px 16px 12px;
+  border: 1px solid #cfe4de;
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+.search-label { display: block; margin: 0 0 6px; font-size: 0.82rem; font-weight: 700; color: var(--accent-ink); letter-spacing: 0.01em; }
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+  padding: 1px 8px 1px 12px;
+}
+.search-row:focus-within { box-shadow: 0 0 0 3px rgba(15, 92, 78, 0.16); }
+.search-hash { font-size: 1.25rem; font-weight: 800; color: var(--accent); line-height: 1; }
+#q {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.05rem;
+  padding: 11px 0;
+}
+#q::placeholder { color: #8a949e; }
+#q::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search-reset {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #e9eef1;
+  color: #45505b;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.search-hint { margin: 9px 0 0; font-size: 0.84rem; color: var(--muted); line-height: 1.7; }
+.kw {
+  border: 0;
+  background: #fff;
+  color: var(--accent-ink);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin: 2px 1px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid #cfe4de;
+}
+.kw:hover, .kw:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hub-noscript { margin: 10px 0 0; font-size: 0.86rem; color: var(--warn); }
+.cat-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.cat-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #2d333b;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cat-btn:hover { border-color: var(--accent); }
+.cat-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hub-head { margin: 26px 0 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
+.hub-head h2 { margin: 0; font-size: 1.32rem; letter-spacing: -0.01em; }
+.hub-head p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.hub-empty { margin: 4px 0 0; padding: 18px 16px; border: 1px dashed #c6ced6; border-radius: var(--radius); font-size: 0.92rem; color: var(--muted); text-align: center; }
+.card { position: relative; }
+.card[hidden] { display: none; }
+.num-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(15, 92, 78, 0.95);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+}
+.card.is-hit { outline: 3px solid var(--accent); outline-offset: 2px; }
+.num-inline {
+  display: inline-block;
+  min-width: 2.5em;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+.num-pill {
+  display: inline-block;
+  margin: 0 6px 10px 0;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  vertical-align: 2px;
+}
+/* 제휴 링크 글이 있을 때만 출력되는 상단 고정 안내 바 (빌더 AFFILIATE_BAR_TEXT) */
+.affiliate-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 8px 16px;
+  background: #2d333b;
+  color: #fff;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: center;
 }
 
 /* home: 카테고리별 글 목록 */

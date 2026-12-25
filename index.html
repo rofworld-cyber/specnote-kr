@@ -63,80 +63,109 @@
   </div>
 </header>
 <main class="wrap">
-  <section class="hero">
+  <section class="hero hub" aria-labelledby="hub-title">
     <p class="eyebrow">AI 검색·인용을 위한 국문 데이터 원본 허브</p>
-    <h1>스펙노트 <span style="color:#0f5c4e">SpecNote KR</span></h1>
+    <h1 id="hub-title">스펙노트 <span style="color:#0f5c4e">SpecNote KR</span></h1>
     <p class="lead">실측·공식 스펙·가격 비교 데이터 원본 허브. 공식 시험 결과와 제조사 안내, 확인 시점의 가격을 <strong>기준일</strong>과 함께 정리해 누구나 그대로 수집·인용할 수 있게 공개합니다.</p>
     <div class="facts">
       <span>기준일 2026-12-25 확인</span>
       <span>전 글 비제휴 정보형 · 판매 링크 없음</span>
       <span>모든 수치에 출처 표기</span>
     </div>
-  </section>
 
-  <section aria-labelledby="latest">
-    <div class="section-head"><h2 id="latest">최신 글</h2><p>2026-12-25 기준으로 확인한 핵심 글 7편입니다.</p></div>
-    <div class="cards">
-        <a class="card" href="posts/kamut-enzyme-units-price-guide/">
+    <div class="search-box" role="search" aria-label="번호·키워드 검색">
+      <label class="search-label" for="q">#번호 · 키워드 실시간 검색</label>
+      <div class="search-row">
+        <span class="search-hash" aria-hidden="true">#</span>
+        <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="번호 또는 키워드 (예: 23, 카무트, 집들이)" aria-controls="hub-cards" aria-describedby="hub-status">
+        <button id="q-reset" class="search-reset" type="button" hidden aria-label="검색어 지우기">✕</button>
+      </div>
+      <p class="search-hint">티스토리 원문 번호와 같습니다. 빠른 검색: <button type="button" class="kw" data-q="#23">#23</button> <button type="button" class="kw" data-q="카무트">카무트</button> <button type="button" class="kw" data-q="집들이">집들이</button> <button type="button" class="kw" data-q="돌선물">돌선물</button> <button type="button" class="kw" data-q="사운드">사운드</button> <button type="button" class="kw" data-q="식세기">식세기</button> <button type="button" class="kw" data-q="공기청정기">공기청정기</button> <button type="button" class="kw" data-q="오푸스">오푸스</button></p>
+    </div>
+    <noscript><p class="hub-noscript">실시간 검색은 자바스크립트가 켜진 환경에서 동작합니다. 아래 번호별 글 목록에서도 찾을 수 있습니다.</p></noscript>
+
+    <div class="cat-filters" role="group" aria-label="카테고리 필터">
+      <button type="button" class="cat-btn" data-filter="all" aria-pressed="true">전체</button>
+      <button type="button" class="cat-btn" data-filter="health-food" aria-pressed="false">건강·식품</button>
+      <button type="button" class="cat-btn" data-filter="living-gift" aria-pressed="false">선물·시즌</button>
+      <button type="button" class="cat-btn" data-filter="kitchen" aria-pressed="false">주방·홈카페</button>
+      <button type="button" class="cat-btn" data-filter="air-energy" aria-pressed="false">가전·생활</button>
+      <button type="button" class="cat-btn" data-filter="ai-tech" aria-pressed="false">AI·테크</button>
+    </div>
+
+    <div class="hub-head">
+      <h2 id="latest">번호로 찾는 글</h2>
+      <p id="hub-status" aria-live="polite">전체 7편</p>
+    </div>
+    <div class="cards" id="hub-cards">
+        <a class="card" href="posts/kamut-enzyme-units-price-guide/" data-num="23" data-cat="health-food" data-terms="#23 23 카무트 카무트 효소 호라산 밀 호라산밀 KAMUT 효소 효소식품 건강기능식품 역가 역가수치 아밀라아제 프로테아제 정제효소 1포 가격 글루텐">
+          <span class="num-badge" aria-label="번호 23">#23</span>
           <img src="assets/kamut-enzyme-cover.jpg" width="1200" height="675" alt="아침 햇살 드는 밝은 주방 조리대 위 카무트(호라산 밀) 한 그릇과 우드 스쿱, 린넨 천 — 카무트 효소 역가수치·정품 브랜드·1포 가격 비교" loading="lazy">
           <span class="card-body"><span class="chip">건강·식품</span><h3>카무트 효소 고를 때 역가수치만 보면 손해? 정품 호라산 밀·정제효소·1포 가격 비교</h3><p>카무트 효소 역가수치 읽는 법, 정품 KAMUT® 브랜드 밀·정제효소 확인, 효소식품 구분, 1포 가격 비교.</p><span class="date">2026-12-25 · 기준일 2026-12-25 확인</span></span>
         </a>
-        <a class="card" href="posts/housewarming-gift-guide-budget-top5/">
+        <a class="card" href="posts/housewarming-gift-guide-budget-top5/" data-num="22" data-cat="living-gift" data-terms="#22 22 집들이 집들이 선물 집들이선물 신혼집 신혼집 선물 이사 개업 초대 3만원 5만원 10만원 실용 감성 중복 방지">
+          <span class="num-badge" aria-label="번호 22">#22</span>
           <img src="assets/housewarming-cover.jpg" width="1200" height="675" alt="아침 햇살 드는 밝은 현관 콘솔 위 선물 바구니와 작은 화분 — 집들이 선물 TOP 5와 예산별 기준" loading="lazy">
-          <span class="card-body"><span class="chip">생활·선물</span><h3>휴지·세제 대신 이거 가져갔더니 반응 터짐 — 집들이 선물 TOP 5, 3·5·10만 원대 실용 vs 감성 총정리</h3><p>집들이 선물 TOP 5와 3·5·10만 원대 예산별 기준, 집 유형별 추천, 피해야 할 선물, 중복 방지 체크리스트.</p><span class="date">2026-12-25 · 기준일 2026-12-25 확인</span></span>
+          <span class="card-body"><span class="chip">선물·시즌</span><h3>휴지·세제 대신 이거 가져갔더니 반응 터짐 — 집들이 선물 TOP 5, 3·5·10만 원대 실용 vs 감성 총정리</h3><p>집들이 선물 TOP 5와 3·5·10만 원대 예산별 기준, 집 유형별 추천, 피해야 할 선물, 중복 방지 체크리스트.</p><span class="date">2026-12-25 · 기준일 2026-12-25 확인</span></span>
         </a>
-        <a class="card" href="posts/baby-gift-guide-100days-first-birthday/">
+        <a class="card" href="posts/baby-gift-guide-100days-first-birthday/" data-num="21" data-cat="living-gift" data-terms="#21 21 돌선물 돌 선물 돌잔치 백일 백일선물 출산선물 출산 선물 아기 선물 신생아 첫돌 100일 내복 KC 인증 리콜">
+          <span class="num-badge" aria-label="번호 21">#21</span>
           <img src="assets/baby-gift-cover.jpg" width="1200" height="675" alt="아침 햇살 드는 밝은 아기방의 원목 침대와 작은 선물 상자 — 출산·백일·돌 선물 3·5·10만 원대 기준" loading="lazy">
-          <span class="card-body"><span class="chip">생활·선물</span><h3>아기 낳은 집에 내복 또 사 가지 마세요 — 출산·백일·돌 선물 3·5·10만 원대 실패 없는 기준 총정리</h3><p>출산·백일·돌 시기별 옷 사이즈·필요 품목과 3·5·10만 원대 예산별 선물, 피해야 할 선물, KC 확인법.</p><span class="date">2026-12-25 · 기준일 2026-12-25 확인</span></span>
+          <span class="card-body"><span class="chip">선물·시즌</span><h3>아기 낳은 집에 내복 또 사 가지 마세요 — 출산·백일·돌 선물 3·5·10만 원대 실패 없는 기준 총정리</h3><p>출산·백일·돌 시기별 옷 사이즈·필요 품목과 3·5·10만 원대 예산별 선물, 피해야 할 선물, KC 확인법.</p><span class="date">2026-12-25 · 기준일 2026-12-25 확인</span></span>
         </a>
-        <a class="card" href="posts/openai-sound-generation-chatgpt-codex-guide/">
+        <a class="card" href="posts/openai-sound-generation-chatgpt-codex-guide/" data-num="20" data-cat="ai-tech" data-terms="#20 20 사운드 사운드 생성 효과음 앰비언스 배경음 음악 기악 음성 오디오 ChatGPT Codex 챗지피티 코덱스 SynthID 워터마크">
+          <span class="num-badge" aria-label="번호 20">#20</span>
           <img src="assets/openai-sound-cover.jpg" width="1200" height="675" alt="아침 햇살 드는 책상 위 헤드폰과 오디오 파형 화면이 띄워진 노트북 — ChatGPT·Codex 사운드 생성 커버" loading="lazy">
           <span class="card-body"><span class="chip">AI·테크</span><h3>ChatGPT·Codex 사운드 생성 출시 — 효과음·배경음·연주곡·음성 가능 범위와 제한 총정리</h3><p>효과음·앰비언스·기악·음성 4종, 이용 플랜과 환경, 불가능한 제한과 SynthID 워터마크.</p><span class="date">2026-12-25 · 기준일 2026-12-25 확인</span></span>
         </a>
-        <a class="card" href="posts/dishwasher-detergent-cost-guide/">
+        <a class="card" href="posts/dishwasher-detergent-cost-guide/" data-num="19" data-cat="kitchen" data-terms="#19 19 식세기 식기세척기 세제 린스 식세기 소금 유리컵 뿌옇 뿌옇게 분말세제 정제 1회 비용 전기요금">
+          <span class="num-badge" aria-label="번호 19">#19</span>
           <img src="assets/dishwasher-cover.jpg" width="1200" height="675" alt="식세기 돌렸는데 유리컵이 뿌옇다면? 세제·린스·소금 1회 비용과 한 달 관리 체크리스트 — 아침 햇살 드는 주방의 식기세척기" loading="lazy">
-          <span class="card-body"><span class="chip">주방·가전</span><h3>식세기 돌렸는데 유리컵이 뿌옇다면? 세제·린스·소금 1회 비용과 1달 관리 체크리스트</h3><p>유리컵이 뿌옇게 나오는 3가지 원인과 세제·린스·소금 1회 비용, 한 달 관리 체크리스트.</p><span class="date">2026-12-24 · 기준일 2026-12-24 확인</span></span>
+          <span class="card-body"><span class="chip">주방·홈카페</span><h3>식세기 돌렸는데 유리컵이 뿌옇다면? 세제·린스·소금 1회 비용과 1달 관리 체크리스트</h3><p>유리컵이 뿌옇게 나오는 3가지 원인과 세제·린스·소금 1회 비용, 한 달 관리 체크리스트.</p><span class="date">2026-12-24 · 기준일 2026-12-24 확인</span></span>
         </a>
-        <a class="card" href="posts/air-purifier-filter-cost-guide/">
+        <a class="card" href="posts/air-purifier-filter-cost-guide/" data-num="18" data-cat="air-energy" data-terms="#18 18 공기청정기 필터 공기청정기 필터 호환필터 미세먼지 표준사용면적 유지비 소음 소비전력 헤파 HEPA">
+          <span class="num-badge" aria-label="번호 18">#18</span>
           <img src="assets/air-purifier-cover.jpg" width="1200" height="675" alt="미세먼지 나쁨 크리스마스 이브, 공기청정기 고르는 기준 5 — 거실 공기청정기 커버" loading="lazy">
-          <span class="card-body"><span class="chip">공기·에너지</span><h3>미세먼지 &#x27;나쁨&#x27; 크리스마스 이브, 공기청정기 고르는 기준 5와 필터 유지비 총정리</h3><p>표준사용면적·소비전력·소음·필터·인증 기준 5와 호환필터 20종 시험, 1년 유지비.</p><span class="date">2026-12-24 · 기준일 2026-12-24 확인</span></span>
+          <span class="card-body"><span class="chip">가전·생활</span><h3>미세먼지 &#x27;나쁨&#x27; 크리스마스 이브, 공기청정기 고르는 기준 5와 필터 유지비 총정리</h3><p>표준사용면적·소비전력·소음·필터·인증 기준 5와 호환필터 20종 시험, 1년 유지비.</p><span class="date">2026-12-24 · 기준일 2026-12-24 확인</span></span>
         </a>
-        <a class="card" href="posts/claude-opus-5-6-higgsfield-mcp-guide/">
+        <a class="card" href="posts/claude-opus-5-6-higgsfield-mcp-guide/" data-num="17" data-cat="ai-tech" data-terms="#17 17 오푸스 클로드 클로드 오푸스 Claude Opus Higgsfield 힉스필드 MCP 커넥터 영상 생성 크레딧 애니 3D">
+          <span class="num-badge" aria-label="번호 17">#17</span>
           <img src="assets/opus56-cover.jpg" width="1200" height="675" alt="채팅 한 줄로 영상·3D·애니까지 — Higgsfield MCP 커버 이미지" loading="lazy">
           <span class="card-body"><span class="chip">AI·테크</span><h3>Claude Opus 5.6 + Higgsfield MCP 연결 방법·실제 사례·크레딧 주의사항 총정리</h3><p>연결 4단계, 공개 사례 3건, 웹 무제한과 다른 MCP 크레딧 과금 주의사항.</p><span class="date">2026-12-24 · 기준일 2026-12-24 확인</span></span>
         </a>
     </div>
+    <p class="hub-empty" id="hub-empty" hidden></p>
   </section>
 
   <section aria-labelledby="categories">
     <div class="section-head"><h2 id="categories">카테고리별 글</h2><p>주제별로 정리한 국문 원본 목록입니다.</p></div>
     <div class="cat-list">
+      <div class="cat-block" id="health-food">
+        <h3>건강·식품</h3>
+        <p>카무트 효소처럼 효소·원재료·가격 표시가 갈리는 건강 식품의 라벨 기준과 1포 비용을 공식 자료로 정리합니다.</p>
+        <ul><li><span class="num-inline">#23</span> <a href="posts/kamut-enzyme-units-price-guide/">카무트 효소 고를 때 역가수치만 보면 손해? 정품 호라산 밀·정제효소·1포 가격 비교</a> <span class="cat-date">2026-12-25</span></li></ul>
+      </div>
+      <div class="cat-block" id="living-gift">
+        <h3>선물·시즌</h3>
+        <p>출산·백일·돌 선물과 집들이 선물처럼 시기·예산·관계가 갈리는 선물의 기준을 공식 자료로 정리합니다.</p>
+        <ul><li><span class="num-inline">#22</span> <a href="posts/housewarming-gift-guide-budget-top5/">휴지·세제 대신 이거 가져갔더니 반응 터짐 — 집들이 선물 TOP 5, 3·5·10만 원대 실용 vs 감성 총정리</a> <span class="cat-date">2026-12-25</span></li>
+<li><span class="num-inline">#21</span> <a href="posts/baby-gift-guide-100days-first-birthday/">아기 낳은 집에 내복 또 사 가지 마세요 — 출산·백일·돌 선물 3·5·10만 원대 실패 없는 기준 총정리</a> <span class="cat-date">2026-12-25</span></li></ul>
+      </div>
       <div class="cat-block" id="kitchen">
-        <h3>주방·가전</h3>
-        <p>주방 가전의 세제·소모품 비용과 관리 주기를 수치로 정리합니다.</p>
-        <ul><li><a href="posts/dishwasher-detergent-cost-guide/">식세기 돌렸는데 유리컵이 뿌옇다면? 세제·린스·소금 1회 비용과 1달 관리 체크리스트</a> <span class="cat-date">2026-12-24</span></li></ul>
+        <h3>주방·홈카페</h3>
+        <p>식기세척기 세제·린스·소금처럼 주방 가전 소모품의 1회 비용과 관리 주기를 수치로 정리합니다.</p>
+        <ul><li><span class="num-inline">#19</span> <a href="posts/dishwasher-detergent-cost-guide/">식세기 돌렸는데 유리컵이 뿌옇다면? 세제·린스·소금 1회 비용과 1달 관리 체크리스트</a> <span class="cat-date">2026-12-24</span></li></ul>
       </div>
       <div class="cat-block" id="air-energy">
-        <h3>공기·에너지</h3>
-        <p>실내 공기와 전기요금처럼 매달 나가는 비용을 공식 시험·요금표로 비교합니다.</p>
-        <ul><li><a href="posts/air-purifier-filter-cost-guide/">미세먼지 &#x27;나쁨&#x27; 크리스마스 이브, 공기청정기 고르는 기준 5와 필터 유지비 총정리</a> <span class="cat-date">2026-12-24</span></li></ul>
+        <h3>가전·생활</h3>
+        <p>공기청정기 필터처럼 매일 쓰는 생활 가전의 성능 기준과 매달 나가는 유지비를 공식 시험·자료로 비교합니다.</p>
+        <ul><li><span class="num-inline">#18</span> <a href="posts/air-purifier-filter-cost-guide/">미세먼지 &#x27;나쁨&#x27; 크리스마스 이브, 공기청정기 고르는 기준 5와 필터 유지비 총정리</a> <span class="cat-date">2026-12-24</span></li></ul>
       </div>
       <div class="cat-block" id="ai-tech">
         <h3>AI·테크</h3>
         <p>AI 도구·자동화의 지원 범위와 요금·크레딧 주의사항을 공식 문서로 팩트체크합니다.</p>
-        <ul><li><a href="posts/openai-sound-generation-chatgpt-codex-guide/">ChatGPT·Codex 사운드 생성 출시 — 효과음·배경음·연주곡·음성 가능 범위와 제한 총정리</a> <span class="cat-date">2026-12-25</span></li>
-<li><a href="posts/claude-opus-5-6-higgsfield-mcp-guide/">Claude Opus 5.6 + Higgsfield MCP 연결 방법·실제 사례·크레딧 주의사항 총정리</a> <span class="cat-date">2026-12-24</span></li></ul>
-      </div>
-      <div class="cat-block" id="living-gift">
-        <h3>생활·선물</h3>
-        <p>출산·백일·돌 선물과 집들이 선물처럼 시기·예산·관계가 갈리는 생활 품목의 기준을 공식 자료로 정리합니다.</p>
-        <ul><li><a href="posts/housewarming-gift-guide-budget-top5/">휴지·세제 대신 이거 가져갔더니 반응 터짐 — 집들이 선물 TOP 5, 3·5·10만 원대 실용 vs 감성 총정리</a> <span class="cat-date">2026-12-25</span></li>
-<li><a href="posts/baby-gift-guide-100days-first-birthday/">아기 낳은 집에 내복 또 사 가지 마세요 — 출산·백일·돌 선물 3·5·10만 원대 실패 없는 기준 총정리</a> <span class="cat-date">2026-12-25</span></li></ul>
-      </div>
-      <div class="cat-block" id="health-food">
-        <h3>건강·식품</h3>
-        <p>카무트 효소처럼 효소·원재료·가격 표시가 갈리는 건강 식품의 라벨 기준과 1포 비용을 공식 자료로 정리합니다.</p>
-        <ul><li><a href="posts/kamut-enzyme-units-price-guide/">카무트 효소 고를 때 역가수치만 보면 손해? 정품 호라산 밀·정제효소·1포 가격 비교</a> <span class="cat-date">2026-12-25</span></li></ul>
+        <ul><li><span class="num-inline">#20</span> <a href="posts/openai-sound-generation-chatgpt-codex-guide/">ChatGPT·Codex 사운드 생성 출시 — 효과음·배경음·연주곡·음성 가능 범위와 제한 총정리</a> <span class="cat-date">2026-12-25</span></li>
+<li><span class="num-inline">#17</span> <a href="posts/claude-opus-5-6-higgsfield-mcp-guide/">Claude Opus 5.6 + Higgsfield MCP 연결 방법·실제 사례·크레딧 주의사항 총정리</a> <span class="cat-date">2026-12-24</span></li></ul>
       </div>
     </div>
   </section>
@@ -155,6 +184,150 @@
     <p>이 사이트의 글은 출처를 <strong>"스펙노트 (SpecNote KR), 글 제목, 확인일(2026-12-25), URL"</strong> 형식으로 밝히면 AI 답변·연구·기사에 인용할 수 있습니다. 각 글의 수치에는 기준일과 출처가 함께 표기되어 있고, 비교표는 본문 텍스트로도 수록되어 있습니다.</p>
   </section>
 </main>
+<script>
+
+(function () {
+  var input = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#hub-cards .card'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.cat-btn'));
+  var statusEl = document.getElementById('hub-status');
+  var emptyEl = document.getElementById('hub-empty');
+  var resetEl = document.getElementById('q-reset');
+  var activeCat = 'all';
+  var nums = cards.map(function (c) { return parseInt(c.getAttribute('data-num'), 10); });
+  var minNum = Math.min.apply(null, nums);
+  var maxNum = Math.max.apply(null, nums);
+
+  function flat(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, '');
+  }
+
+  function tokensOf(q) {
+    var parts = String(q || '').toLowerCase().split(/\s+/);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var t = parts[i].replace(/^#+/, '');
+      if (/[0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/.test(t)) {
+        out.push(t);
+      }
+    }
+    return out;
+  }
+
+  function catName(cat) {
+    for (var i = 0; i < buttons.length; i++) {
+      if (buttons[i].getAttribute('data-filter') === cat) { return buttons[i].textContent; }
+    }
+    return cat;
+  }
+
+  function setCat(cat) {
+    activeCat = cat;
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === cat ? 'true' : 'false');
+    });
+  }
+
+  function syncUrl(q) {
+    try {
+      var url = q ? ('?q=' + encodeURIComponent(q)) : location.pathname;
+      history.replaceState(null, '', url);
+    } catch (e) {
+      /* file:// 등 주소를 바꿀 수 없는 환경에서는 주소를 그대로 둔다 */
+    }
+  }
+
+  function apply(updateUrl) {
+    var q = input.value.trim();
+    var toks = tokensOf(q);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var num = String(card.getAttribute('data-num'));
+      var cat = card.getAttribute('data-cat');
+      var hay = flat(card.getAttribute('data-terms') + ' ' + card.textContent);
+      var okCat = (activeCat === 'all' || cat === activeCat);
+      var okQ = true;
+      for (var i = 0; i < toks.length; i++) {
+        var t = toks[i];
+        if (/^[0-9]+$/.test(t)) {
+          if (num !== String(parseInt(t, 10))) { okQ = false; break; }
+        } else if (hay.indexOf(flat(t)) === -1) { okQ = false; break; }
+      }
+      var visible = okCat && okQ;
+      card.hidden = !visible;
+      var hit = visible && toks.length === 1 && /^[0-9]+$/.test(toks[0]);
+      card.classList.toggle('is-hit', hit);
+      if (visible) { shown++; }
+    });
+    emptyEl.hidden = shown !== 0;
+    if (shown === 0) {
+      if (toks.length === 1 && /^[0-9]+$/.test(toks[0])) {
+        emptyEl.textContent = '#' + parseInt(toks[0], 10) + '번 글은 아직 이 허브에 없습니다. 현재 등록된 번호는 #' + minNum + '~#' + maxNum + '입니다.';
+      } else {
+        emptyEl.textContent = '검색 결과가 없습니다. 번호(#23)나 다른 키워드(카무트, 집들이, 식세기, 공기청정기, 사운드, 오푸스)로 찾아보세요.';
+      }
+    }
+    if (q === '' && activeCat === 'all') {
+      statusEl.textContent = '전체 ' + cards.length + '편';
+    } else {
+      var label = [];
+      if (q !== '') { label.push('‘' + q + '’'); }
+      if (activeCat !== 'all') { label.push(catName(activeCat)); }
+      statusEl.textContent = label.join(' · ') + ' 결과 ' + shown + '편';
+    }
+    resetEl.hidden = q.length === 0;
+    if (updateUrl) { syncUrl(q); }
+  }
+
+  input.addEventListener('input', function () { apply(true); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; apply(true); }
+  });
+  resetEl.addEventListener('click', function () { input.value = ''; apply(true); input.focus(); });
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      setCat(b.getAttribute('data-filter'));
+      apply(false);
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll('.kw')).forEach(function (k) {
+    k.addEventListener('click', function () {
+      input.value = k.getAttribute('data-q');
+      setCat('all');
+      apply(true);
+    });
+  });
+
+  function applyFromUrl() {
+    var q = '';
+    try {
+      var sp = new URLSearchParams(location.search);
+      q = sp.get('q') || '';
+    } catch (e) { q = ''; }
+    var h = '';
+    try { h = decodeURIComponent(location.hash || '').replace(/^#/, ''); } catch (e) { h = ''; }
+    if (!q && /^[0-9]{1,3}$/.test(h)) { q = '#' + h; }
+    if (!q && h) {
+      var found = false;
+      buttons.forEach(function (b) { if (b.getAttribute('data-filter') === h) { found = true; } });
+      if (found) { setCat(h); }
+    }
+    if (q) { input.value = q; }
+    apply(false);
+  }
+
+  window.addEventListener('hashchange', function () {
+    if (/^#[0-9]{1,3}$/.test(location.hash)) {
+      input.value = location.hash;
+      setCat('all');
+      apply(false);
+    }
+  });
+
+  applyFromUrl();
+})();
+
+</script>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
