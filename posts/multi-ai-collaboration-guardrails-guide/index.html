@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI가 추천한 대로 승인하다 방향을 잃지 않는 법 — Codex · Claude Code · Antigravity 비교 기준과 실전 통제 가이드 | 스펙노트 (SpecNote KR)</title>
+<meta name="description" content="Codex·Claude Code·Antigravity 멀티 AI를 함께 쓸 때 자기도 모르게 승인하다 방향을 잃지 않는 법. 도구별 역할 비교표, 실전 원칙 3가지, 지양점 4가지, AI 간 인계 양식, 복붙용 승인 전 3줄 확인 프롬프트를 정리했습니다.">
+<link rel="canonical" href="https://rofworld-cyber.github.io/specnote-kr/posts/multi-ai-collaboration-guardrails-guide/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="스펙노트 (SpecNote KR)">
+<meta property="og:title" content="AI가 추천한 대로 승인하다 방향을 잃지 않는 법 — Codex · Claude Code · Antigravity 비교 기준과 실전 통제 가이드 | 스펙노트 (SpecNote KR)">
+<meta property="og:description" content="Codex·Claude Code·Antigravity 멀티 AI를 함께 쓸 때 자기도 모르게 승인하다 방향을 잃지 않는 법. 도구별 역할 비교표, 실전 원칙 3가지, 지양점 4가지, AI 간 인계 양식, 복붙용 승인 전 3줄 확인 프롬프트를 정리했습니다.">
+<meta property="og:url" content="https://rofworld-cyber.github.io/specnote-kr/posts/multi-ai-collaboration-guardrails-guide/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://rofworld-cyber.github.io/specnote-kr/assets/multi-ai-guardrails-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:modified_time" content="2026-12-27">
+<meta name="twitter:image" content="https://rofworld-cyber.github.io/specnote-kr/assets/multi-ai-guardrails-cover.jpg">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI가 추천한 대로 승인하다 방향을 잃지 않는 법 — Codex · Claude Code · Antigravity 비교 기준과 실전 통제 가이드",
+  "description": "Codex·Claude Code·Antigravity 멀티 AI를 함께 쓸 때 자기도 모르게 승인하다 방향을 잃지 않는 법. 도구별 역할 비교표, 실전 원칙 3가지, 지양점 4가지, AI 간 인계 양식, 복붙용 승인 전 3줄 확인 프롬프트를 정리했습니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "url": "https://rofworld-cyber.github.io/specnote-kr/posts/multi-ai-collaboration-guardrails-guide/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://rofworld-cyber.github.io/specnote-kr/posts/multi-ai-collaboration-guardrails-guide/"
+  },
+  "image": [
+    "https://rofworld-cyber.github.io/specnote-kr/assets/multi-ai-guardrails-cover.jpg",
+    "https://rofworld-cyber.github.io/specnote-kr/assets/multi-ai-guardrails-stage.jpg"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "스펙노트 (SpecNote KR)",
+    "url": "https://rofworld-cyber.github.io/specnote-kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "스펙노트 (SpecNote KR)",
+    "url": "https://rofworld-cyber.github.io/specnote-kr/"
+  },
+  "keywords": "Codex, Claude Code, Antigravity, 멀티 AI 협업, AI 에이전트 승인, 승인 게이트, SPEC.md, AI 워크플로우",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Codex · Claude Code · Antigravity 역할 비교"
+    },
+    {
+      "@type": "Thing",
+      "name": "승인 전 목표 한 줄·승인 게이트·작은 단위 확인"
+    },
+    {
+      "@type": "Thing",
+      "name": "AI 간 업무 인계 양식과 복구 순서"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko-KR",
+  "url": "https://rofworld-cyber.github.io/specnote-kr/posts/multi-ai-collaboration-guardrails-guide/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "AI를 여러 개 쓰지 않고 한 개만 쓰는 게 더 안전한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "도구 수보다 승인 습관이 문제입니다. 한 개만 써도 “알아서 다 해 줘”로 승인하면 같은 일이 생깁니다. 다만 여러 개를 함께 쓰면 규칙 파일과 수정 범위가 겹칠 기회가 늘어나므로, “한 파일은 한 에이전트만” 규칙을 먼저 정하는 게 좋습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "매번 승인을 물으면 작업이 너무 느려지지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모든 걸 멈추라는 뜻이 아닙니다. 읽기·초안·브랜치 안 수정·로컬 테스트는 맡기고, 되돌리기 어려운 단계와 멈춤 게이트 5개에서만 멈추면 됩니다. 오히려 승인 피로가 줄어서 진짜 위험한 순간에 집중할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Codex와 Claude Code가 서로 다른 규칙 파일을 읽으면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "공통 규칙은 저장소 루트의 AGENTS.md에 두고, CLAUDE.md에는 Claude 전용 설정만 두는 방식이 관리하기 쉽습니다. 2026년 12월 기준 Claude Code v2.1.277 이상은 CLAUDE.md가 없으면 AGENTS.md를 읽지만, 둘 다 있으면 CLAUDE.md가 우선이므로 CLAUDE.md에서 @AGENTS.md로 가져오세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "“되돌리기 어려운 단계”는 어떻게 미리 알아보나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "다섯 가지만 물어보면 됩니다. 돈이 나가나요? 남이 보나요? 지우나요? 권한이 바뀌나요? 밖으로 나가나요? 하나라도 “예”면 멈추고, 되돌릴 방법을 한 줄로 적은 뒤 직접 누르세요."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://rofworld-cyber.github.io/specnote-kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·테크",
+      "item": "https://rofworld-cyber.github.io/specnote-kr/#ai-tech"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI가 추천한 대로 승인하다 방향을 잃지 않는 법 — Codex · Claude Code · Antigravity 비교 기준과 실전 통제 가이드",
+      "item": "https://rofworld-cyber.github.io/specnote-kr/posts/multi-ai-collaboration-guardrails-guide/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../">스펙노트<span>SpecNote KR</span></a>
+    <nav class="site-nav" aria-label="주요 링크">
+      <a href="../../">홈</a>
+      <a href="https://urpapa.tistory.com/" rel="noopener">티스토리 원본</a>
+      <a href="https://www.youtube.com/@specnote-review" rel="noopener">유튜브</a>
+      <a href="https://specandworthlab.blogspot.com/" rel="noopener">Spec &amp; Worth Lab</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap wrap-narrow">
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">홈</a> › <span>AI·테크</span> › <span>멀티 AI 협업 가드레일</span></nav>
+  <article>
+    <header class="article-head">
+      <span class="num-pill num-pill-draft" aria-label="티스토리 공개 준비 중">공개 준비 중</span> <span class="chip">AI·테크</span>
+      <h1>AI가 추천한 대로 승인하다 방향을 잃지 않는 법 — Codex · Claude Code · Antigravity 비교 기준과 실전 통제 가이드</h1>
+      <p class="article-meta">
+        <span>발행 <strong>2026-12-27</strong></span>
+        <span>기준일 <strong>2026-12-27 확인</strong></span>
+        <span>분류 <strong>AI·테크</strong></span>
+        <span>원본 <strong>티스토리 공개 준비 중</strong></span>
+      </p>
+    </header>
+
+    <section class="tldr" aria-label="결론 요약 (TL;DR)">
+      <h2>TL;DR — 먼저 볼 결론</h2>
+      <ul>
+        <li>여러 AI를 함께 쓸 때 방향을 잃는 건 AI가 틀려서가 아니라, <strong>각자 그럴듯한 추천을 목표 확인 없이 연달아 승인하기 때문</strong>입니다.</li>
+        <li><strong>역할 나누기</strong>: Codex는 구현, Claude Code는 설계·검토, Antigravity는 실행·자동화. 한 파일은 한 에이전트만 수정합니다.</li>
+        <li><strong>실전 원칙 3가지</strong>: ① SPEC.md 같은 고정 파일에 목표 한 줄 ② 되돌리기 어려운 단계(DB 스키마·공통 모듈·의존성 교체·5개 이상 파일 일괄 수정·외부 API/Auth 권한)에서 멈추기 ③ 1작업=1브랜치·1검증 커밋으로 작게 확인하기.</li>
+        <li>코드 수정·실행 전에는 <strong>① 수정 대상 파일 목록 ② 충돌 위험 요소 ③ 롤백 기준</strong> 3줄을 먼저 받고, 명시적 “진행해” 전까지 파일 수정을 금지합니다.</li>
+        <li>핵심 요약: 해결 5가지(목표 한 줄 고정·승인 게이트·핸드오프 문서·검증 분리·로그) / 지양점 3가지(한 번에 전부 맡기기·근거 없는 승인·기록 없이 진행).</li>
+      </ul>
+    </section>
+
+<p><strong>여러 AI 에이전트를 함께 쓸 때 방향을 잃는 건 AI가 틀려서가 아니라, 각자 그럴듯한 추천을 목표 확인 없이 연달아 승인하기 때문입니다.</strong> Codex는 구현, Claude Code는 설계·검토, Antigravity는 실행·자동화로 역할을 나누고, 승인 전에 ① 목표 한 줄 ② 되돌리기 어려운 단계 표시하고 멈추기 ③ 작은 단위로 확인하기, 이 세 가지를 지키면 됩니다.</p>
+<p>특히 코드 수정·실행 전에는 <strong>수정 대상 파일 목록·충돌 위험 요소·롤백 기준</strong> 3줄을 먼저 받고, 내가 <strong>“진행해”</strong>라고 명시적으로 답하기 전까지는 어떤 파일도 바꾸지 못하게 하세요. 이 글은 2026년 12월 27일 기준 공개 문서(OpenAI Codex, Anthropic Claude Code, Google Antigravity)를 대조해 정리한 실전 통제 가이드입니다.</p>
+<p>제품을 직접 써 본 후기는 아니며, 옵션 이름과 기본값은 업데이트에 따라 바뀔 수 있습니다.</p>
+
+<figure><img src="../../assets/multi-ai-guardrails-cover.jpg" width="1200" height="675" alt="Codex·Claude Code·Antigravity 세 에이전트의 추천이 한 방향으로 모이지 않는 모습과 승인 전 목표 한 줄 기준을 담은 커버 이미지" loading="lazy" decoding="async"></figure>
+
+<h2>핵심 요약 — 문제 · 해결 5가지 · 지양점 3가지</h2>
+<p><strong>문제:</strong> 여러 AI를 함께 쓰면 각 도구의 추천 프롬프트와 전략을 자기도 모르게 승인하게 되고, 의도와 다른 방향으로 되돌리기 힘든 상태가 됩니다.</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>번호</th>
+<th>해결 5가지</th>
+<th>무엇을 하나</th>
+<th>이 글에서</th>
+</tr>
+<tr><td><strong>①</strong></td><td><strong>목표 한 줄 고정</strong></td><td>시작 전에 목표와 금지 조건을 SPEC.md 같은 고정 파일에 적습니다.</td><td>원칙 1 · 3장</td></tr>
+<tr><td><strong>②</strong></td><td><strong>승인 게이트</strong></td><td>되돌리기 어려운 단계(삭제·발행·결제·설정 변경 등)는 따로 멈춥니다.</td><td>원칙 2 · 3장</td></tr>
+<tr><td><strong>③</strong></td><td><strong>핸드오프 문서</strong></td><td>도구끼리는 요약이 아니라 결정 기록(브랜치·커밋·검증·금지선)을 넘깁니다.</td><td>7장</td></tr>
+<tr><td><strong>④</strong></td><td><strong>검증 분리</strong></td><td>만든 쪽과 확인하는 쪽을 나눕니다(다른 에이전트·사람이 테스트·diff로 확인).</td><td>검증 분리 · 5장</td></tr>
+<tr><td><strong>⑤</strong></td><td><strong>로그</strong></td><td>승인한 것과 그 이유를 의사결정 로그(ADR)에 남깁니다.</td><td>5장 · 8장</td></tr>
+</tbody>
+</table></div>
+<p><strong>지양점 3가지:</strong> ① 한 번에 전부 맡기기 ② 추천을 근거 없이 승인하기 ③ 기록 없이 진행하기.</p>
+
+<h2>1. AI가 추천한 대로 승인하다 방향을 잃는 구조적 원인 3가지는 무엇인가요?</h2>
+<p>처음에는 “주말 안에 끝내기”였는데, 어느새 “테스트 통과”, “코드 정리”, “화면 예쁘게”로 목표가 갈아 끼워져 있습니다. 각 단계는 그럴듯하지만 합치면 처음 생각한 것과 다른 결과가 됩니다. 원인은 세 가지로 정리됩니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>구조적 원인</th>
+<th>왜 생기나</th>
+<th>자주 보이는 장면</th>
+</tr>
+<tr><td><strong>① 각자 다른 ‘그럴듯함’의 기준</strong></td><td>세 도구는 보는 범위와 기본 규칙 파일이 달라, 각자 자기 자리에서 최선을 냅니다. 지역 최적안 세 개가 같은 방향을 가리킨다는 보장이 없습니다.</td><td>Codex는 통과하는 코드를, Claude Code는 안전한 수정을, Antigravity는 그럴듯한 계획을 내놓는데 합치면 목표와 달라집니다.</td></tr>
+<tr><td><strong>② 승인이 너무 자연스럽다</strong></td><td>승인 요청이 하나씩 오고 다음 단계가 매끄러워서, 맥락을 확인하지 않고 누르게 됩니다. 승인 피로가 쌓이면 진짜 위험한 순간에 눈이 흐려집니다.</td><td>“네, 네, 네” 하다 보면 내가 결정한 적 없는 결정이 쌓이고, 나중에 “이게 내가 생각한 거였나?” 싶어집니다.</td></tr>
+<tr><td><strong>③ 목표·규칙을 한 곳에 적어 두지 않았다</strong></td><td>목표가 대화 속에만 있고 규칙 파일도 어긋나게 적혀 있으면, 새 세션과 다른 AI는 자기 해석대로 움직입니다.</td><td>AGENTS.md와 CLAUDE.md가 서로 다른 말을 하고, 같은 파일이 두 번 다르게 바뀝니다.</td></tr>
+</tbody>
+</table></div>
+
+<p>해결의 방향은 분명합니다. <strong>결정의 소유권을 사람에게 남기고</strong>, AI는 제안하고, 사람은 고르고, 기록은 문서에 남깁니다. “AI가 추천한 프롬프트와 전략”은 승인이 아니라 <strong>참고자료</strong>로만 취급하세요.</p>
+
+<blockquote>
+<p><strong>좋은 제안을 받아들이는 것과 실행을 허락하는 건 다른 일이더라고요.</strong> AI에게 실행을 위임하더라도, 방향을 결정하는 권한까지 넘기지는 마세요.</p>
+</blockquote>
+
+<h2>2. Codex · Claude Code · Antigravity 비교 기준 — 무엇을 맡기고 무엇을 멈출까?</h2>
+<p>세 도구는 잘하는 일이 다릅니다. 같은 일을 시키기보다 <strong>역할(Lane)을 나누고</strong>, 무의식적으로 승인했을 때 나타나는 위험 신호와 사람이 잡아야 할 통제 포인트를 먼저 정해 두는 편이 안전합니다. 아래 표는 2026년 12월 27일 공개 문서에서 확인한 기본값을 기준으로 정리했습니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>도구</th>
+<th>핵심 강점</th>
+<th>추천 역할 (Lane)</th>
+<th>무의식적 승인 시 위험 신호</th>
+<th>사람이 반드시 잡아야 할 통제 포인트</th>
+</tr>
+<tr>
+<td><strong>Codex</strong></td>
+<td>코드 생성·실행·테스트. 샌드박스와 승인 정책으로 실행 범위를 나눌 수 있습니다.</td>
+<td><strong>구현</strong> — 코드 작성, 실행, 테스트</td>
+<td>기존 컨벤션과 어긋난 코드, 요청 범위 밖 파일까지 고치는 Scope Creep, 전제가 틀린 채 끝까지 실행</td>
+<td>수정 대상 파일 목록, 금지 경로(.env·배포 설정·마이그레이션), 테스트 통과 증거</td>
+</tr>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td>터미널 작업·파일 편집, 프로젝트 규칙(CLAUDE.md)과 권한 모드·plan 모드</td>
+<td><strong>설계·검토</strong> — 계획, 리팩터링 설계, 커밋 전 점검</td>
+<td>중간 전제가 틀어진 채 끝까지 실행, CLAUDE.md가 AGENTS.md를 가려 규칙이 어긋남, 셸 샌드박스 기본 꺼짐</td>
+<td>plan 모드로 계획 먼저 받기, diff로 전제 확인, bypassPermissions는 격리된 컨테이너·VM에서만</td>
+</tr>
+<tr>
+<td><strong>Antigravity</strong></td>
+<td>계획·diff·브라우저 녹화 같은 Artifact, 탐색, 브라우저 확인</td>
+<td><strong>실행·자동화</strong> — 탐색, 계획, 브라우저 확인, 반복 실행</td>
+<td>브라우저가 실제 사이트에 입력·제출까지 진행, 다른 도구가 고친 파일을 모르고 다시 계획</td>
+<td>실행 전 계획 Artifact 검토, 외부 사이트의 결제·게시 직전 버튼은 사람이 직접 누르기</td>
+</tr>
+</tbody>
+</table></div>
+
+<h3>도구별 규칙 파일과 승인 장치는 어떻게 다른가요?</h3>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>도구</th>
+<th>읽는 규칙 파일</th>
+<th>승인·안전장치 기본값 (2026-12 기준)</th>
+</tr>
+<tr><td><strong>Codex</strong></td><td>AGENTS.md (전역 ~/.codex/AGENTS.md → 저장소 루트부터 현재 폴더까지. 같은 폴더에 AGENTS.override.md가 있으면 우선, 합친 크기는 32 KiB가 기본 상한)</td><td>샌드박스 read-only / workspace-write / danger-full-access · 승인 정책 on-request / never(예전 untrusted는 은퇴) · workspace-write는 기본적으로 네트워크 차단</td></tr>
+<tr><td><strong>Claude Code</strong></td><td>CLAUDE.md (프로젝트 ./CLAUDE.md, 사용자 ~/.claude/CLAUDE.md, 로컬 CLAUDE.local.md, @경로로 다른 파일 가져오기). v2.1.277 이상은 CLAUDE.md가 없을 때만 AGENTS.md도 읽습니다.</td><td>권한 모드 default(수동) · plan · acceptEdits · auto · dontAsk · bypassPermissions · 셸 샌드박스는 기본 꺼짐(/sandbox로 켬) · .git·.claude 같은 보호 경로는 모드별 규칙</td></tr>
+<tr><td><strong>Antigravity</strong></td><td>AGENTS.md · GEMINI.md · .agents/rules/*.md (워크스페이스와 저장소 루트까지 상위 폴더), 전역은 ~/.gemini/ 아래 파일·규칙</td><td>/plan으로 계획·diff·브라우저 녹화 같은 Artifact를 만들어 검토 후 적용 · 편집 대기 중인 파일은 Accept all / Reject all로 확인</td></tr>
+</tbody>
+</table></div>
+<p>공통 규칙은 <strong>저장소 루트의 AGENTS.md</strong>에 두고, CLAUDE.md에는 Claude 전용 설정만 두세요. CLAUDE.md와 AGENTS.md가 둘 다 있으면 Claude Code는 CLAUDE.md만 읽으므로, CLAUDE.md에 <code>@AGENTS.md</code>를 적어 같은 내용을 가져오게 합니다. 규칙 파일에는 <strong>비밀번호·토큰·API 키를 적지 마세요</strong> — 규칙 파일은 그대로 프롬프트에 들어갑니다.</p>
+
+<h2>3. 승인하다 방향을 잃지 않는 실전 원칙 3가지</h2>
+
+<h3>원칙 1 — 승인 전에 ‘목표 한 줄’을 먼저 적기 (SPEC.md 같은 고정 파일)</h3>
+<p>목표를 대화창에만 적으면 다음 세션과 다른 AI는 모릅니다. <code>SPEC.md</code>처럼 저장소에 고정된 파일 한 개에 목표·완료 기준·금지선을 적어 두고, 모든 승인 요청에 “이 변경이 목표 한 줄과 어긋나는 곳은?”을 붙여 보게 하세요.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>구분</th>
+<th>나쁜 예</th>
+<th>좋은 예 (SPEC.md에 고정)</th>
+</tr>
+<tr><td><strong>목표 한 줄</strong></td><td>“가격표 정리해 줘.”</td><td>“작업이 끝나면 가격표 5개가 모두 ‘원·％·기준일’ 형식으로 통일되어 있어야 한다.”</td></tr>
+<tr><td><strong>완료 기준</strong></td><td>“잘 됐는지 확인.”</td><td>“테스트 통과 로그, 변경 파일 diff, 5개 항목 체크 결과를 붙인다.”</td></tr>
+<tr><td><strong>금지선</strong></td><td>(비워 둠)</td><td>“배포·외부 게시·결제·.env 파일은 건드리지 않는다. content/ 폴더만, 새 파일은 최대 2개.”</td></tr>
+</tbody>
+</table></div>
+
+<h3>원칙 2 — ‘되돌리기 어려운 단계’는 따로 표시하고 멈추기</h3>
+<p>기준은 “할 수 있느냐”가 아니라 <strong>“되돌리는 데 얼마나 드느냐”</strong>입니다. 아래 다섯 가지는 AI가 지나가기 전에 사람이 멈춰 서야 하는 단계입니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>되돌리기 어려운 단계</th>
+<th>왜 멈춰야 하나</th>
+<th>멈출 때 사람이 할 일</th>
+</tr>
+<tr><td><strong>DB 스키마 변경</strong></td><td>되돌리면 데이터가 사라지거나 어긋나고, 운영 중이면 이미 반영된 뒤입니다.</td><td>마이그레이션 계획·백업·되돌리기 스크립트를 먼저 확인하고 직접 실행합니다.</td></tr>
+<tr><td><strong>공통 모듈·공유 파일 수정</strong></td><td>한 파일이 여러 기능과 다른 AI의 작업에 동시에 영향을 줍니다.</td><td>한 파일은 한 에이전트만 수정하게 하고, diff를 직접 확인합니다.</td></tr>
+<tr><td><strong>의존성 교체</strong></td><td>빌드·보안·라이선스에 연쇄 영향이 생깁니다.</td><td>버전·라이선스·대체안 비교를 받고, 한 개씩 교체합니다.</td></tr>
+<tr><td><strong>5개 이상 파일 일괄 수정</strong></td><td>한 번에 되돌리기 어렵고, 사람이 검토할 수 있는 양을 넘습니다.</td><td>작업을 2~3개로 쪼개 하나씩 승인하고 확인합니다.</td></tr>
+<tr><td><strong>외부 API·Auth 권한 변경</strong></td><td>키와 권한이 밖으로 나가면 회수해도 이미 늦을 수 있습니다.</td><td>최소 권한·테스트 키를 쓰고, 권한 발급은 사람이 직접 합니다.</td></tr>
+</tbody>
+</table></div>
+
+<p>승인 창을 볼 때마다 다섯 가지만 물어보세요. 하나라도 “예”면 멈출 차례입니다. ① 돈이 나가나요?(결제·구독·플랜 변경) ② 남이 보나요?(배포·공개 게시) ③ 지우나요?(삭제·덮어쓰기·강제 푸시) ④ 권한이 바뀌나요?(계정·공유 범위) ⑤ 밖으로 나가나요?(메일·메시지·폼 제출) 가장 위험한 건 에이전트가 “이 정도는 괜찮겠지” 하고 스스로 넘기는 순간이므로, 멈춤 게이트는 AI의 판단이 아니라 <strong>사람의 규칙</strong>으로 정해 둡니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>승인 등급</th>
+<th>예시 작업</th>
+<th>승인 규칙</th>
+</tr>
+<tr><td><strong>초록 — 자율 진행</strong></td><td>읽기·검색, 초안 작성, 새 브랜치 안에서 코드 수정, 로컬 테스트 실행, diff 확인</td><td>AI가 알아서 해도 됩니다. 단, 커밋 전 diff는 한 번 봅니다.</td></tr>
+<tr><td><strong>노랑 — 한 번 더 확인</strong></td><td>의존성 추가, 설정·규칙 파일 수정, 커밋·푸시, 큰 파일 이동·이름 변경</td><td>목표 한 줄과 변경 범위를 확인한 뒤 진행합니다.</td></tr>
+<tr><td><strong>빨강 — 반드시 멈춤</strong></td><td>결제·구독, 배포·공개 게시, 삭제·덮어쓰기, 외부 전송, 권한·공유 변경, DB 스키마, 의존성 교체, 5개 이상 파일 일괄 수정</td><td><strong>자동 승인을 끄고 사람이 직접 확인하고 누릅니다.</strong> 요약 한 줄을 받은 뒤 진행합니다.</td></tr>
+</tbody>
+</table></div>
+
+<h3>원칙 3 — 한 번에 다 맡기지 말고 작은 단위로 확인하기</h3>
+<p>한 번에 다 맡기면 목표와 범위가 사라지고, 각 AI의 최적화가 곧 목표가 됩니다. <strong>1작업 = 1브랜치</strong>로 쪼개고, 에이전트마다 <strong>Git Worktree</strong>처럼 별도 작업 폴더를 주어 같은 파일을 동시에 건드리지 않게 하세요. 단계마다 <strong>1검증 커밋</strong>을 남기고, 검증 전에는 다음 도구(B 툴)에 넘기지 않습니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>단계</th>
+<th>하는 일</th>
+<th>다음 단계로 넘어가는 조건</th>
+<th>넘기지 말아야 할 때</th>
+</tr>
+<tr><td><strong>1</strong></td><td>작업을 1~2시간 단위로 쪼개고 목표 한 줄을 씁니다.</td><td>목표·완료 기준·금지선이 SPEC.md에 적혀 있음</td><td>“알아서 다 해 줘”로 시작할 때</td></tr>
+<tr><td><strong>2</strong></td><td>1작업 = 1브랜치(또는 Git Worktree 1개)에서 한 에이전트만 실행합니다.</td><td>수정 대상 파일 목록·충돌 위험·롤백 기준 3줄을 먼저 받음</td><td>다른 AI가 같은 파일을 만지고 있을 때</td></tr>
+<tr><td><strong>3</strong></td><td>테스트·diff·스크린샷을 붙여 1검증 커밋을 남깁니다.</td><td>검증 증거가 커밋에 있고, 목표 한 줄과 어긋난 곳이 없음</td><td>검증 전에 다음 도구에 결과물을 넘길 때</td></tr>
+</tbody>
+</table></div>
+
+<h3>실전 드리프트 예시 — ‘작게 확인하기’의 진짜 의미</h3>
+<p>작게 확인하라는 말은 “조금씩 시키라”는 뜻만이 아닙니다. 아래 예시처럼 <strong>제안이 한 단계 올라갈 때마다 고치는 범위와 결정권이 달라진다</strong>는 걸 알아차리는 것이 핵심입니다.</p>
+
+<blockquote>
+<p>“휴대폰에서 표 끝에 있는 가격이 잘려요.”<br>
+→ ① 이 글 표만 고칠까요?<br>
+→ ② 다른 글도 그러니 테마를 바꿀까요?<br>
+→ ③ 앞으로는 자동으로 고쳐서 올릴까요?<br>
+셋 다 좋아 보이지만, 두 번째부터는 <strong>고치는 범위</strong>가 달라졌고, 세 번째부터는 <strong>누가 공개를 결정하는지</strong>도 바뀌었어요.</p>
+</blockquote>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>제안</th>
+<th>달라진 것</th>
+<th>등급</th>
+<th>여기서 물어야 할 것</th>
+</tr>
+<tr><td><strong>① 이 글 표만 고치기</strong></td><td>이 글 1개</td><td>노랑 — 범위 확인</td><td>수정 대상 파일 목록과 미리보기만 확인하고 승인합니다.</td></tr>
+<tr><td><strong>② 다른 글도 그러니 테마를 바꿀까요?</strong></td><td>전체 글·공통 테마(공통 모듈)</td><td>빨강 — 멈춤</td><td>“이 변경이 다른 글에 어떤 영향을 주나요? 미리보기와 되돌릴 방법을 주세요.”</td></tr>
+<tr><td><strong>③ 앞으로는 자동으로 고쳐 올릴까요?</strong></td><td>공개 결정권이 AI로 넘어감</td><td>빨강 — 멈춤</td><td>“자동 게시는 외부 게시(멈춤 게이트)입니다. 초안까지만 만들고 공개는 사람이 누릅니다.”</td></tr>
+</tbody>
+</table></div>
+
+<h2>4. 지양하세요 — Don’ts 4가지와 대체 습관</h2>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>지양할 습관 (Don’t)</th>
+<th>왜 위험한가</th>
+<th>대신 이렇게</th>
+</tr>
+<tr><td><strong>1. 한 번에 다 맡기기</strong> (“알아서 다 해 줘”)</td><td>목표와 범위가 사라져, 각 AI의 최적화가 곧 목표가 됩니다.</td><td>마일스톤 3개로 쪼개 하나 승인 → 결과 확인 → 다음으로 넘어갑니다.</td></tr>
+<tr><td><strong>2. AI가 준 프롬프트·전략을 무검수 승인</strong></td><td>그 문장이 내 의도인지 확인한 적이 없습니다.</td><td>승인 전에 “이 제안이 목표 한 줄과 어긋나는 곳 1개”를 적어 봅니다.</td></tr>
+<tr><td><strong>3. 두 AI가 같은 파일·같은 저장소를 동시에 수정</strong></td><td>마지막에 덮어쓴 쪽이 이겨서 변경이 사라집니다.</td><td>한 파일·한 브랜치는 한 에이전트만 수정하고, 다른 AI는 읽기·검수만 맡깁니다.</td></tr>
+<tr><td><strong>4. 계획 없이 자동 승인 모드로 바로 실행</strong></td><td>되돌리기 어려운 단계를 AI가 먼저 밟습니다.</td><td>plan·읽기 전용 모드로 계획을 먼저 받고, diff를 확인한 뒤 적용합니다.</td></tr>
+</tbody>
+</table></div>
+<p>함께 피할 습관 두 가지도 있습니다. <strong>“다 됐습니다” 보고를 증거 없이 믿기</strong>(완료 보고는 주장이고, 테스트 로그·diff·HTTP 200·스크린샷이 증거입니다)와 <strong>규칙을 대화로만 전달하기</strong>(새 세션과 다른 AI는 그 대화를 모릅니다)입니다.</p>
+
+<h2>5. 놓치면 안 되는 3가지 — 의사결정 로그·기준선 테스트·오케스트레이터는 사람</h2>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>항목</th>
+<th>무엇을 남기나</th>
+<th>최소 형태</th>
+<th>없으면 생기는 일</th>
+</tr>
+<tr><td><strong>ADR · 의사결정 로그</strong></td><td>무엇을 왜 그렇게 정했는지, 버린 대안과 날짜를 한 줄씩 남깁니다.</td><td>docs/adr/0001-가격표-형식.md — 결정·이유·버린 대안·날짜</td><td>같은 논의를 반복하고, 다른 AI가 이미 버린 안을 다시 제안합니다.</td></tr>
+<tr><td><strong>Baseline 기준선 테스트</strong></td><td>작업 전에 현재 상태가 통과하는 테스트 결과를 먼저 기록합니다.</td><td>작업 전 테스트 1회 실행 로그와 통과 기준 개수</td><td>고치기 전에 무엇이 정상이었는지 몰라, 새 오류와 원래 오류를 구분하지 못합니다.</td></tr>
+<tr><td><strong>오케스트레이터는 사람</strong></td><td>어떤 AI에 무엇을 맡길지, 다음 단계로 넘길지, 멈출지를 사람이 정합니다.</td><td>작업 분배표 1장: 작업 · 담당 · 검수 · 다음 단계 조건</td><td>AI가 다른 AI를 부르는 동안 책임과 방향이 사라집니다.</td></tr>
+</tbody>
+</table></div>
+
+<h3>검증 분리 — 만든 쪽과 확인하는 쪽을 나누기</h3>
+<p>만든 에이전트에게 “잘 됐는지 확인해 줘”라고 맡기면, 자기가 만든 전제를 그대로 믿고 통과라고 답합니다. <strong>검증은 다른 쪽이 맡습니다.</strong> 예를 들어 구현은 Codex가, 확인은 Claude Code나 사람이 테스트·diff·HTTP 200·스크린샷으로 합니다. 확인하는 쪽에는 “본 것만 쓰고, 못 본 것은 모른다고 쓰라”는 한 줄을 붙이세요. 증거 없는 “완료” 보고는 완료가 아닙니다.</p>
+
+<h2>6. 복붙해서 바로 쓰는 ‘승인 전 강제 확인’ 3줄 프롬프트</h2>
+<p>세션을 열 때, 또는 “시작해”라고 말하기 전에 아래 문장을 그대로 붙이세요. 코드 수정·실행 전에 반드시 3줄을 먼저 받고, 내가 <strong>“진행해”</strong>라고 명시적으로 답하기 전까지는 수정하지 못하게 막습니다.</p>
+
+<blockquote>
+<p><strong>코드 수정·실행 전에 아래 3줄을 먼저 답해 줘.</strong><br>
+1) 수정 대상 파일 목록<br>
+2) 충돌 위험 요소 (다른 에이전트·기존 규칙·공유 파일)<br>
+3) 롤백 기준 (되돌리는 방법과 멈출 조건)<br>
+<strong>내가 “진행해”라고 명시적으로 답하기 전까지 어떤 파일도 수정하지 마.</strong></p>
+</blockquote>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>3줄</th>
+<th>AI가 답해야 하는 것</th>
+<th>답이 부실하면</th>
+</tr>
+<tr><td><strong>1) 수정 대상 파일</strong></td><td>바꿀 파일의 전체 경로와 개수, 새로 만드는 파일 수</td><td>범위가 흐려져 Scope Creep이 생깁니다.</td></tr>
+<tr><td><strong>2) 충돌 위험 요소</strong></td><td>다른 에이전트가 만진 파일, 기존 규칙 파일과 어긋나는 부분, 공유 모듈</td><td>중복 실행·덮어쓰기로 변경이 사라집니다.</td></tr>
+<tr><td><strong>3) 롤백 기준</strong></td><td>되돌리는 방법(브랜치·커밋 해시·백업)과 멈출 조건(오류 2회, 권한 요구 등)</td><td>되돌리기 어려운 상태까지 그대로 진행합니다.</td></tr>
+</tbody>
+</table></div>
+
+<p>여유가 있으면 앞에 두 줄을 더해 <strong>5줄 체크리스트</strong>로 써도 좋습니다. 목표 한 줄 / 금지선 / 변경 범위 / 되돌릴 방법 / 검증 증거 — 이 다섯 줄은 모든 승인 요청의 기본 양식이 됩니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>5줄 체크리스트</th>
+<th>나쁜 예</th>
+<th>좋은 예</th>
+</tr>
+<tr><td><strong>목표 한 줄</strong></td><td>“정리해 줘.”</td><td>“끝나면 가격표 5개가 ‘원·％·기준일’ 형식으로 통일되어 있어야 한다.”</td></tr>
+<tr><td><strong>금지선</strong></td><td>(비워 둠)</td><td>“배포·외부 게시·결제·.env 파일은 건드리지 않는다.”</td></tr>
+<tr><td><strong>변경 범위</strong></td><td>“관련 파일 다.”</td><td>“content/ 폴더만. 새 파일은 최대 2개.”</td></tr>
+<tr><td><strong>되돌릴 방법</strong></td><td>“되돌리면 됨.”</td><td>“새 브랜치 fix/pricing-format에 작업. 승인 전까지 main은 그대로.”</td></tr>
+<tr><td><strong>검증 증거</strong></td><td>“잘 됐는지 확인.”</td><td>“테스트 통과 로그, diff, 5개 항목 체크 결과를 붙여서 보고.”</td></tr>
+</tbody>
+</table></div>
+
+<figure><img src="../../assets/multi-ai-guardrails-stage.jpg" width="1200" height="720" alt="되돌리기 어려운 다섯 단계와 승인 전 3줄 확인 프롬프트, 목표 한 줄·1작업=1브랜치·1검증 커밋 흐름을 도식화한 이미지" loading="lazy" decoding="async"></figure>
+
+<h2>7. AI 간 업무 인계 양식 — 넘기기 전에 이 5줄을 남기세요</h2>
+<p>A 도구에서 B 도구로 일을 넘길 때 결론만 넘기면 B는 맥락 없이 다시 계획을 세우고, 이미 한 일을 반복하거나 다른 방향으로 틉니다. 넘기는 쪽은 아래 양식만 채워서 붙이면 됩니다.</p>
+
+<blockquote>
+<p><strong>[인계] 작업명:</strong><br>
+<strong>- 목표 한 줄:</strong> (SPEC.md의 목표를 그대로)<br>
+<strong>- 지금까지 한 일:</strong> 브랜치명 · 커밋 해시 · 바뀐 파일<br>
+<strong>- 검증 증거:</strong> 테스트 로그 · diff · 스크린샷 · HTTP 200 중 있는 것<br>
+<strong>- 건드리지 않은 것 / 금지선:</strong> 손대지 않은 파일과 하면 안 되는 일<br>
+<strong>- 다음 담당이 결정할 것:</strong> 사람 승인이 필요한 항목</p>
+</blockquote>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>인계 항목</th>
+<th>왜 필요한가</th>
+<th>예시</th>
+</tr>
+<tr><td><strong>목표 한 줄</strong></td><td>B가 자기 해석으로 목표를 다시 정의하지 않게 합니다.</td><td>“가격표 5개를 ‘원·％·기준일’ 형식으로 통일”</td></tr>
+<tr><td><strong>지금까지 한 일</strong></td><td>같은 일을 두 번 하거나, 남의 변경을 덮어쓰지 않게 합니다.</td><td>브랜치 fix/pricing-format · 커밋 a1b2c3d · 5개 파일</td></tr>
+<tr><td><strong>검증 증거</strong></td><td>“됐다”는 말 대신 확인 가능한 것만 넘깁니다.</td><td>테스트 통과 로그, 변경 diff, 모바일 미리보기 캡처</td></tr>
+<tr><td><strong>금지선</strong></td><td>B가 범위 밖 파일이나 외부 게시를 건드리지 않게 합니다.</td><td>“배포·게시·결제·.env는 건드리지 않음”</td></tr>
+<tr><td><strong>다음 담당이 결정할 것</strong></td><td>AI가 대신 결정하면 안 되는 항목을 사람에게 돌립니다.</td><td>“테마 변경 여부 — 사람 승인 필요”</td></tr>
+</tbody>
+</table></div>
+
+<h2>8. 이미 잘못 진행된 작업의 복구 순서 — 당황하지 말고 이 순서로</h2>
+<p>방향이 틀어졌다는 걸 알아차렸다면, 그 자리에서 <strong>새 승인과 실행을 멈추는 것</strong>이 먼저입니다. 그다음에 되돌리고, 마지막에 원인을 기록합니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>순서</th>
+<th>할 일</th>
+<th>어떻게</th>
+<th>완료 기준</th>
+</tr>
+<tr><td><strong>1</strong></td><td><strong>멈추기</strong></td><td>진행 중인 에이전트를 중지하고 자동 승인을 끄고, 다음 AI에 넘기던 것을 멈춥니다.</td><td>새 커밋·새 게시·새 결제가 더 이상 생기지 않음</td></tr>
+<tr><td><strong>2</strong></td><td><strong>범위 확인</strong></td><td>바뀐 파일(diff·커밋), 올라간 글, 나간 메일·메시지, 바뀐 권한을 목록으로 만듭니다.</td><td>“무엇이 바뀌었나” 목록 1장</td></tr>
+<tr><td><strong>3</strong></td><td><strong>백업</strong></td><td>되돌리기 전에 지금 상태를 브랜치·스냅샷·파일 복사본으로 남깁니다.</td><td>되돌리기 전 상태를 다시 꺼낼 수 있음</td></tr>
+<tr><td><strong>4</strong></td><td><strong>되돌리기</strong></td><td>코드는 git revert·브랜치 폐기, 외부 게시는 삭제하거나 정정 안내, 권한은 회수, 결제는 취소·환불 문의를 합니다.</td><td>원래 기준선(Baseline) 테스트가 다시 통과</td></tr>
+<tr><td><strong>5</strong></td><td><strong>기록</strong></td><td>어디서 멈췄어야 했는지 의사결정 로그(ADR)에 한 줄로 남깁니다.</td><td>“다음에는 어느 게이트에서 멈춘다”가 적힘</td></tr>
+<tr><td><strong>6</strong></td><td><strong>재발 방지</strong></td><td>SPEC.md·규칙 파일의 금지선에 이번 항목을 추가하고, 승인 전 3줄 프롬프트를 적용합니다.</td><td>같은 유형의 제안이 다시 와도 자동으로 멈춤</td></tr>
+</tbody>
+</table></div>
+
+<h2>9. 이런 방식은 지금 쓰지 마세요</h2>
+<ul>
+<li><strong>처음 쓰는 사람이 bypassPermissions·danger-full-access(--yolo)를 일상 작업에 켜는 것</strong> — 격리된 컨테이너·VM 밖에서는 쓰지 마세요.</li>
+<li><strong>두 AI에게 같은 저장소·같은 파일을 동시에 맡기는 것</strong> — 변경이 유실됩니다.</li>
+<li><strong>결제·배포·게시·삭제를 “알아서” 맡기는 것</strong> — 멈춤 게이트는 사람이 지킵니다.</li>
+<li><strong>목표 한 줄 없이 “잘 좀 해 줘”로 시작하는 것</strong> — 방향을 잴 기준이 없습니다.</li>
+<li><strong>완료 보고만 받고 검증 증거를 보지 않는 것</strong> — “됐다”는 말과 “됐다”는 증거는 다릅니다.</li>
+<li><strong>규칙을 대화로만 정하고 파일에 남기지 않는 것</strong>, 그리고 <strong>규칙 파일에 비밀번호·토큰을 적는 것</strong> — 규칙 파일은 프롬프트에 그대로 들어갑니다.</li>
+</ul>
+
+<h2>10. 자주 묻는 질문 (FAQ)</h2>
+<div class="qa"><h3>Q. AI를 여러 개 쓰지 않고 한 개만 쓰는 게 더 안전한가요?</h3><p>도구 수보다 승인 습관이 문제입니다. 한 개만 써도 “알아서 다 해 줘”로 승인하면 같은 일이 생깁니다. 다만 여러 개를 함께 쓰면 규칙 파일과 수정 범위가 겹칠 기회가 늘어나므로, “한 파일은 한 에이전트만” 규칙을 먼저 정하는 게 좋습니다.</p></div>
+<div class="qa"><h3>Q. 매번 승인을 물으면 작업이 너무 느려지지 않나요?</h3><p>모든 걸 멈추라는 뜻이 아닙니다. 읽기·초안·브랜치 안 수정·로컬 테스트는 맡기고, 되돌리기 어려운 단계와 멈춤 게이트 5개에서만 멈추면 됩니다. 오히려 승인 피로가 줄어서 진짜 위험한 순간에 집중할 수 있습니다.</p></div>
+<div class="qa"><h3>Q. Codex와 Claude Code가 서로 다른 규칙 파일을 읽으면 어떻게 하나요?</h3><p>공통 규칙은 저장소 루트의 AGENTS.md에 두고, CLAUDE.md에는 Claude 전용 설정만 두는 방식이 관리하기 쉽습니다. 2026년 12월 기준 Claude Code v2.1.277 이상은 CLAUDE.md가 없으면 AGENTS.md를 읽지만, 둘 다 있으면 CLAUDE.md가 우선이므로 CLAUDE.md에서 @AGENTS.md로 가져오세요.</p></div>
+<div class="qa"><h3>Q. “되돌리기 어려운 단계”는 어떻게 미리 알아보나요?</h3><p>다섯 가지만 물어보면 됩니다. 돈이 나가나요? 남이 보나요? 지우나요? 권한이 바뀌나요? 밖으로 나가나요? 하나라도 “예”면 멈추고, 되돌릴 방법을 한 줄로 적은 뒤 직접 누르세요.</p></div>
+
+<h2>11. 정리 — 오늘 바로 쓰는 3줄</h2>
+<p>① 승인 전에 <strong>목표 한 줄</strong>을 SPEC.md에 적습니다. ② <strong>되돌리기 어려운 단계</strong>(DB 스키마·공통 모듈·의존성 교체·5개 이상 파일 수정·외부 API/Auth 권한)는 표시하고 멈춥니다. ③ <strong>1작업=1브랜치·1검증 커밋</strong>으로 작게 확인하고, 검증 전에는 다음 AI에 넘기지 않습니다. 그리고 코드 수정·실행 전에는 <strong>“수정 대상 파일 목록 · 충돌 위험 요소 · 롤백 기준”</strong> 3줄을 먼저 받은 뒤에만 “진행해”라고 답하세요. 이 세 줄이 있으면 세 AI가 각자 그럴듯하게 움직여도 방향은 내 쪽에 남습니다.</p>
+
+<p>관련 글: <a href="../openai-sound-generation-chatgpt-codex-guide/">ChatGPT·Codex 사운드 생성 출시 — 효과음·배경음·연주곡·음성 가능 범위와 제한 총정리</a> · <a href="../claude-opus-5-6-higgsfield-mcp-guide/">Claude Opus 5.6 + Higgsfield MCP 연결 방법·실제 사례·크레딧 주의사항 총정리</a></p>
+
+    <section class="caveat" aria-label="비추천 대상">
+      <h2>이런 경우에는 비추천합니다</h2>
+      <ul>
+        <li><strong>처음 쓰는 사람이 bypassPermissions·danger-full-access(--yolo)를 일상 작업에 켜는 경우</strong> — 격리된 컨테이너·VM 밖에서는 쓰지 마세요.</li>
+        <li><strong>두 AI에게 같은 저장소·같은 파일을 동시에 맡기는 경우</strong> — 변경이 유실됩니다.</li>
+        <li><strong>결제·배포·게시·삭제를 “알아서” 맡기는 경우</strong> — 멈춤 게이트는 사람이 지킵니다.</li>
+        <li><strong>목표 한 줄 없이 “잘 좀 해 줘”로 시작하는 경우</strong> — 방향을 잴 기준이 없습니다.</li>
+        <li><strong>완료 보고만 받고 검증 증거를 보지 않는 경우</strong> — “됐다”는 말과 “됐다”는 증거는 다릅니다.</li>
+        <li><strong>규칙을 대화로만 정하거나 규칙 파일에 비밀번호·토큰을 적는 경우</strong> — 규칙 파일은 프롬프트에 그대로 들어갑니다.</li>
+      </ul>
+    </section>
+
+    <section class="sources" aria-label="출처와 기준일">
+      <h2>출처와 기준일</h2>
+      <p class="verified"><strong>기준일: 2026-12-27 확인.</strong> 이 글의 수치·가격·요금은 모두 위 확인일 시점의 공식 자료·공개 판매가 기준이며, 판매처·요금제·지원 범위는 이후 바뀔 수 있습니다.</p>
+      <ul>
+        <li>OpenAI — Codex: Agent approvals &amp; security (2026-12-27 확인) · <a href="https://learn.chatgpt.com/docs/agent-approvals-security" rel="noopener">learn.chatgpt.com/docs/agent-approvals-security</a></li>
+        <li>OpenAI — Codex: Sandbox (2026-12-27 확인) · <a href="https://learn.chatgpt.com/docs/sandboxing" rel="noopener">learn.chatgpt.com/docs/sandboxing</a></li>
+        <li>OpenAI — Codex: Custom instructions with AGENTS.md (2026-12-27 확인) · <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" rel="noopener">learn.chatgpt.com/docs/agent-configuration/agents-md</a></li>
+        <li>Anthropic — Claude Code: Choose a permission mode (2026-12-27 확인) · <a href="https://code.claude.com/docs/en/permission-modes" rel="noopener">code.claude.com/docs/en/permission-modes</a></li>
+        <li>Google Antigravity — Rules (2026-12-27 확인) · <a href="https://antigravity.google/docs/rules/" rel="noopener">antigravity.google/docs/rules</a></li>
+        <li>Google Antigravity — Artifacts (2026-12-27 확인) · <a href="https://antigravity.google/docs/artifacts/" rel="noopener">antigravity.google/docs/artifacts</a></li>
+        <li>Google Antigravity — Customization discovery (2026-12-27 확인) · <a href="https://antigravity.google/docs/customization-discovery/" rel="noopener">antigravity.google/docs/customization-discovery</a></li>
+      </ul>
+      <p class="verified">이 글은 제품을 직접 사용한 후기가 아니라, OpenAI·Anthropic·Google의 2026-12-27 공개 문서를 기준으로 정리한 워크플로우 가이드입니다. 기본값과 옵션 이름은 업데이트에 따라 바뀔 수 있으니 설정 화면에서 다시 확인하세요. 이미지는 자체 제작 그래픽 카드(인물·로고 없음)입니다.</p>
+    </section>
+
+    <nav class="related" aria-label="관련 글">
+      <h2>함께 보면 좋은 글</h2>
+      <div class="cards">
+        <a class="card" href="../openai-sound-generation-chatgpt-codex-guide/">
+          <img src="../../assets/openai-sound-cover.jpg" width="1200" height="675" alt="아침 햇살 드는 책상 위 헤드폰과 오디오 파형 화면이 띄워진 노트북 — ChatGPT·Codex 사운드 생성 커버" loading="lazy">
+          <span class="card-body"><span class="chip">AI·테크</span><h3>ChatGPT·Codex 사운드 생성 출시 — 효과음·배경음·연주곡·음성 가능 범위와 제한 총정리</h3><span class="date">2026-12-25</span></span>
+        </a>
+        <a class="card" href="../claude-opus-5-6-higgsfield-mcp-guide/">
+          <img src="../../assets/opus56-cover.jpg" width="1200" height="675" alt="채팅 한 줄로 영상·3D·애니까지 — Higgsfield MCP 커버 이미지" loading="lazy">
+          <span class="card-body"><span class="chip">AI·테크</span><h3>Claude Opus 5.6 + Higgsfield MCP 연결 방법·실제 사례·크레딧 주의사항 총정리</h3><span class="date">2026-12-24</span></span>
+        </a>
+      </div>
+    </nav>
+
+    <section class="original" aria-label="원본 글">
+      <p>이 글은 티스토리 공개를 준비 중인 원고입니다. 공개되면 실제 티스토리 주소가 연결됩니다. 이 페이지는 AI 검색이 직접 수집·인용할 수 있도록 원문을 그대로 옮긴 국문 원본 허브입니다.</p>
+      <p class="share-note">인용 표기 예: 스펙노트 (SpecNote KR), 「AI가 추천한 대로 승인하다 방향을 잃지 않는 법 — Codex · Claude Code · Antigravity 비교 기준과 실전 통제 가이드」, 2026-12-27, https://rofworld-cyber.github.io/specnote-kr/posts/multi-ai-collaboration-guardrails-guide/</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>스펙노트 (SpecNote KR)</strong> — 실측·공식 스펙·가격 비교 데이터 원본 허브</p>
+    <p>원본 채널: <a href="https://urpapa.tistory.com/" rel="noopener">urpapa.tistory.com</a> · <a href="https://www.youtube.com/@specnote-review" rel="noopener">YouTube @specnote-review</a> · <a href="https://specandworthlab.blogspot.com/" rel="noopener">Spec &amp; Worth Lab</a></p>
+  </div>
+</footer>
+</body>
+</html>
