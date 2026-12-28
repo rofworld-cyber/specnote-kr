@@ -20,7 +20,7 @@ robots.txt                  모든 크롤러 허용 + AI 검색봇(OAI-SearchBot
 sitemap.xml                 홈 + 게시 글 URL, lastmod
 assets/                     style.css(외부 프레임워크 없음) + 최적화 JPG(1200px 폭)
 assets/blog/<slug>/<file>.jpg  공용 이미지 호스팅 — 티스토리·허브가 함께 참조하는 영구 이미지 URL (assets/blog/README.md)
-posts/<slug>/index.html     개별 글 — TL;DR, 비교표, FAQ(Article + FAQPage JSON-LD), 출처·기준일, 비추천 대상,
+posts/<slug>/index.html     개별 글 — 결론 요약("먼저 볼 결론"), 비교표, FAQ(Article + FAQPage JSON-LD), 출처·기준일, 비추천 대상,
                             원본 티스토리 링크, 상호 내부 링크
 ```
 
@@ -61,7 +61,7 @@ posts/<slug>/index.html     개별 글 — TL;DR, 비교표, FAQ(Article + FAQPa
 ## 새 글을 미러링할 때
 
 1. 티스토리 발행 원고(비제휴·제작 주석 0건)를 바탕으로 `work/affiliate/specnote-kr-build/build_site.py`에 글 설정을 추가한다(번호는 `tistory_no`). `posts/<영문-slug>/index.html`이 생성된다.
-2. 필수 요소: 첫 3~5줄 TL;DR, `meta description` 137~150자, 본문과 100% 일치하는 `Article` + `FAQPage` JSON-LD,
+2. 필수 요소: 첫 3~5줄 결론 요약(화면 제목은 "먼저 볼 결론"으로 쓰고 TL;DR은 표기하지 않음), `meta description` 137~150자, 본문과 100% 일치하는 `Article` + `FAQPage` JSON-LD,
    `<table>` 비교표, 출처·기준일(`YYYY-MM-DD 확인`), 비추천 대상, 원본 티스토리 링크, 다른 글 2편 내부 링크.
 3. `SEARCH_TERMS`(검색 동의어)와 `CARD_DESC`·`HERO_ALT`에 새 글 항목을 넣는다.
 4. `python3 build_site.py` → `python3 validate_site.py`(0 오류) → `main`·`gh-pages` 두 브랜치에 push.
