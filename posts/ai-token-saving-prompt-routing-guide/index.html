@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 토큰·사용량 아끼는 실전 프롬프트 구조 &amp; 모델 라우팅 팁 5가지 — 2026년 12월 공식 단가·캐시·배치 기준 | 스펙노트 (SpecNote KR)</title>
+<meta name="description" content="2026년 12월 28일 OpenAI·Anthropic·Google·xAI 공식 API 가격표 기준으로 프롬프트 캐싱(최대 95% 할인), 4단계 모델 라우팅, 배치 API(50% 할인), 추론·출력 토큰 절약법을 절감 예시 표와 함께 정리했습니다.">
+<link rel="canonical" href="https://rofworld-cyber.github.io/specnote-kr/posts/ai-token-saving-prompt-routing-guide/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="스펙노트 (SpecNote KR)">
+<meta property="og:title" content="AI 토큰·사용량 아끼는 실전 프롬프트 구조 &amp; 모델 라우팅 팁 5가지 — 2026년 12월 공식 단가·캐시·배치 기준 | 스펙노트 (SpecNote KR)">
+<meta property="og:description" content="2026년 12월 28일 OpenAI·Anthropic·Google·xAI 공식 API 가격표 기준으로 프롬프트 캐싱(최대 95% 할인), 4단계 모델 라우팅, 배치 API(50% 할인), 추론·출력 토큰 절약법을 절감 예시 표와 함께 정리했습니다.">
+<meta property="og:url" content="https://rofworld-cyber.github.io/specnote-kr/posts/ai-token-saving-prompt-routing-guide/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://rofworld-cyber.github.io/specnote-kr/assets/ai-token-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<meta name="twitter:image" content="https://rofworld-cyber.github.io/specnote-kr/assets/ai-token-cover.jpg">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI 토큰·사용량 아끼는 실전 프롬프트 구조 & 모델 라우팅 팁 5가지 — 2026년 12월 공식 단가·캐시·배치 기준",
+  "description": "2026년 12월 28일 OpenAI·Anthropic·Google·xAI 공식 API 가격표 기준으로 프롬프트 캐싱(최대 95% 할인), 4단계 모델 라우팅, 배치 API(50% 할인), 추론·출력 토큰 절약법을 절감 예시 표와 함께 정리했습니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "url": "https://rofworld-cyber.github.io/specnote-kr/posts/ai-token-saving-prompt-routing-guide/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://rofworld-cyber.github.io/specnote-kr/posts/ai-token-saving-prompt-routing-guide/"
+  },
+  "image": [
+    "https://rofworld-cyber.github.io/specnote-kr/assets/ai-token-cover.jpg",
+    "https://rofworld-cyber.github.io/specnote-kr/assets/ai-token-stage.jpg"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "스펙노트 (SpecNote KR)",
+    "url": "https://rofworld-cyber.github.io/specnote-kr/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "스펙노트 (SpecNote KR)",
+    "url": "https://rofworld-cyber.github.io/specnote-kr/"
+  },
+  "keywords": "AI 토큰 절약, 프롬프트 캐싱, 모델 라우팅, AI 비용 절감, 배치 API, 프롬프트 구조, 추론 토큰, AI API 단가",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "프롬프트 캐싱으로 입력 토큰 절약(2026-12-28 공식 단가)"
+    },
+    {
+      "@type": "Thing",
+      "name": "탐색·초안·검수·최종 4단계 모델 라우팅"
+    },
+    {
+      "@type": "Thing",
+      "name": "effort·출력 길이·배치 API 절감 예시"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko-KR",
+  "url": "https://rofworld-cyber.github.io/specnote-kr/posts/ai-token-saving-prompt-routing-guide/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "프롬프트 캐시는 어떻게 켜나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenAI는 자동입니다. GPT-5.6 이상 모델에서 1,024토큰 이상 접두사를 첫 요청이 쓰고 다음 요청이 같은 접두사를 읽습니다. Anthropic은 cache_control을 요청 상단에 두는 자동 캐싱이나 개별 블록에 명시적 브레이크포인트를 둡니다. Google Gemini 4 Carbon·Neon은 explicit 캐시 없이 implicit 캐시(읽기 0.05×)만 지원하고, 3.5 Flash-Lite 등은 명시적 캐시 저장($1.00/1M 토큰·시간)을 쓸 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "캐시로 실제로 얼마나 아끼나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "50,000토큰 고정 프리픽스를 20번 재사용하면 GPT-6.3 Astra는 $8.00 → $0.88(89%↓), Claude Sonnet 5.6은 $2.00 → $0.22(89%↓), Gemini 4 Neon은 $3.00 → $0.2925(90.3%↓)입니다. 한 번 쓰고 한 번만 읽어도 1.25+0.1=1.35×로 캐시 없이 두 번(2×)보다 쌉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "배치 API는 얼마나 싸고 언제 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenAI·Anthropic·Google은 50%, xAI는 20% 할인입니다. OpenAI는 24시간 창·배치당 50,000건, Anthropic은 대부분 1시간 내·최대 24시간·100,000건 및 256MB, Gemini는 유료 등급에서 50% 절감입니다. 사람이 즉시 기다리지 않는 야간 평가·대량 분류·정기 리포트에 쓰고, 실시간 요청은 동기 경로에 두세요. OpenAI는 Batch 대신 2시간(30%↓)·8시간(40%↓) 백그라운드 창도 제공합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모델 라우팅은 어떻게 시작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "① 분류·추출은 GPT-6 Luna($0.10/$0.50)나 Claude Haiku 5.5($0.10/$0.50) 같은 최저가 모델로 ② 긴 초안은 GPT-6.1 Terra($1/$5)·Claude Sonnet 5.6($2/$10)·Gemini Helium($1.50/$7.50)으로 ③ 검수는 Sonnet 5.6·GPT-6.2 Sol로 ④ 최종 판단만 GPT-6.3 Astra($8/$40)·Opus 5.6($4/$20)·Gemini 4 Carbon($4/$20)으로 보냅니다. 시작은 지금 모델에서 effort를 low로 낮춰 보고 실패한 것만 high로 재시도하는 순서가 쉽습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "생각(추론) 토큰도 요금이 나가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. OpenAI는 reasoning 토큰을 출력 토큰으로 과금하고, Gemini 가격표는 출력 가격에 thinking 토큰이 포함된다고 표시하며, xAI도 reasoning 토큰을 출력으로 과금합니다. Anthropic도 thinking이 max_tokens에 포함되고 출력 요금이 붙습니다. 그래서 effort·thinking 설정과 “짧게 답하기” 지시가 입력 최적화보다 먼저 효과를 냅니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://rofworld-cyber.github.io/specnote-kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI·테크",
+      "item": "https://rofworld-cyber.github.io/specnote-kr/#ai-tech"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI 토큰·사용량 아끼는 실전 프롬프트 구조 & 모델 라우팅 팁 5가지 — 2026년 12월 공식 단가·캐시·배치 기준",
+      "item": "https://rofworld-cyber.github.io/specnote-kr/posts/ai-token-saving-prompt-routing-guide/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../">스펙노트<span>SpecNote KR</span></a>
+    <nav class="site-nav" aria-label="주요 링크">
+      <a href="../../">홈</a>
+      <a href="https://urpapa.tistory.com/" rel="noopener">티스토리 원본</a>
+      <a href="https://www.youtube.com/@specnote-review" rel="noopener">유튜브</a>
+      <a href="https://specandworthlab.blogspot.com/" rel="noopener">Spec &amp; Worth Lab</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap wrap-narrow">
+  <nav class="breadcrumb" aria-label="breadcrumb"><a href="../../">홈</a> › <span>AI·테크</span> › <span>AI 토큰 절약·모델 라우팅 5가지</span></nav>
+  <article>
+    <header class="article-head">
+      <span class="num-pill num-pill-draft" aria-label="티스토리 공개 준비 중">공개 준비 중</span> <span class="chip">AI·테크</span>
+      <h1>AI 토큰·사용량 아끼는 실전 프롬프트 구조 &amp; 모델 라우팅 팁 5가지 — 2026년 12월 공식 단가·캐시·배치 기준</h1>
+      <p class="article-meta">
+        <span>발행 <strong>2026-12-28</strong></span>
+        <span>기준일 <strong>2026-12-28 확인</strong></span>
+        <span>분류 <strong>AI·테크</strong></span>
+        <span>원본 <strong>티스토리 공개 준비 중</strong></span>
+      </p>
+    </header>
+
+    <section class="tldr" aria-label="결론 요약 (TL;DR)">
+      <h2>TL;DR — 먼저 볼 결론</h2>
+      <ul>
+        <li>2026년 12월 28일 공식 API 가격표 기준 캐시 입력은 일반 입력의 <strong>5~10%</strong>입니다 — GPT-6.3 Astra $8→$0.40, Claude Sonnet 5.6 $2→$0.10, Gemini 4 Neon $3→$0.15.</li>
+        <li><strong>프롬프트는 “고정 → 변동” 순서</strong>: 지침·참고 문서·도구 정의는 맨 앞에 고정, 질문·날짜·상태는 맨 끝에. 50,000토큰 프리픽스 × 20회가 <strong>$8.00 → $0.88(89%↓)</strong>.</li>
+        <li><strong>모델 라우팅 4단계</strong>: 탐색 GPT-6 Luna($0.10/$0.50) · 초안 GPT-6.1 Terra($1/$5) · 검수 Claude Sonnet 5.6($2/$10) · 최종 GPT-6.3 Astra($8/$40). 월 1,000건(입력 30K·출력 2K) <strong>$320 → 라우팅+캐시 $134(58%↓)</strong>.</li>
+        <li>추론(thinking·reasoning) 토큰은 <strong>출력 요금</strong>입니다. effort를 low로 돌리고 실패만 high로 재시도하면 Anthropic 측정 <strong>약 $0.17/작업·약 97% 해결</strong>(전부 high $0.29·95.3%)으로 약 40% 줄어듭니다.</li>
+        <li><strong>Batch API</strong>는 OpenAI·Anthropic·Google 50%↓, xAI 20%↓(24시간 창). OpenAI는 백그라운드 2시간 30%↓·8시간 40%↓도 제공합니다.</li>
+      </ul>
+    </section>
+
+<p><strong>AI 사용료를 아끼는 순서는 '싼 모델 찾기'가 아니라 ① 고정 프롬프트를 캐시로 읽히고 ② 작업 단계별로 맞는 모델에 보내고 ③ 생각(추론) 토큰과 출력 길이를 줄이는 것입니다.</strong> 2026년 12월 28일 OpenAI·Anthropic·Google·xAI 공식 가격표 기준으로 GPT-6.3 Astra 입력은 100만 토큰당 $8, GPT-6 Luna는 $0.10으로 80배 차이가 납니다. 같은 5만 토큰 프리픽스를 20번 보내는 작업은 캐시 없이 $8.00이지만, 맨 앞을 고정해 캐시로 읽히면 $0.88(89% 절감)로 내려갑니다. 기다릴 수 있는 일은 Batch API(최대 50% 할인)로 돌리고, 표·파일은 프롬프트에 붙이지 말고 코드로 조회하면 비용이 1/12까지 줄어든다는 Anthropic 측정 사례도 있습니다.</p>
+<p>이 글의 단가·할인·캐시 배수는 모두 <strong>2026년 12월 28일</strong> 확인한 각사 공식 API 가격표·문서 기준입니다. 달러 금액은 소수점 둘째 자리까지 직관적으로 계산한 자체 산출이며, 실제 청구는 사용량·캐시 적중률·지역·세금에 따라 달라집니다. 환산이 필요한 부분은 2026년 12월 24일 매매기준율 1,338.20원/달러를 기준으로 했습니다.</p>
+
+<figure><img src="../../assets/ai-token-cover.jpg" width="1200" height="675" alt="프롬프트 캐시·모델 라우팅·배치로 AI 토큰 비용 줄이기 — AI 토큰 아끼는 프롬프트 구조·모델 라우팅 5가지 커버 이미지" loading="lazy" decoding="async"></figure>
+
+<h2>핵심 요약 — 다섯 가지 팁 한눈에 보기</h2>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>팁</th>
+<th>무엇을 바꾸나</th>
+<th>공식 문서 근거(2026-12-28 확인)</th>
+<th>기대 효과</th>
+</tr>
+<tr><td><strong>1. 캐시 친화 프롬프트</strong></td><td>지침·문서·도구 정의는 맨 앞에 고정, 질문·날짜·상태는 맨 뒤에</td><td>OpenAI 자동 캐시(1,024토큰~, 읽기 0.05~0.1×) · Anthropic cache_control(읽기 0.025~0.1×) · Gemini implicit 캐시(95%↓)</td><td>반복 프리픽스 입력비 <strong>최대 95%↓</strong>(20회 예시 89%↓)</td></tr>
+<tr><td><strong>2. 4단계 모델 라우팅</strong></td><td>탐색·분류는 최저가, 초안은 중간, 검수·최종만 상위 모델</td><td>GPT-6 Luna $0.10/$0.50 · Terra $1/$5 · Sonnet 5.6 $2/$10 · Astra $8/$40</td><td>월 1,000건 예시 $320 → $154</td></tr>
+<tr><td><strong>3. TTL·캐시 깨기 방지</strong></td><td>대화 간격에 5분/1시간(OpenAI 30분/12시간) 맞추기, 도중 설정 변경은 메시지로</td><td>Anthropic: 5분 캐시는 1회, 1시간 캐시는 2회 읽으면 이득 · 시스템 프롬프트 편집은 25~50배 비쌈</td><td>캐시 미스 = 전체 재쓰기(1.25~2×) 방지</td></tr>
+<tr><td><strong>4. 추론·출력 줄이기</strong></td><td>effort 낮춰 돌리고 실패만 high 재시도, 답을 짧게, 옛 모델용 지시 삭제</td><td>Opus 5.5: low $0.11/작업 87.4% · high $0.29 95.3% · low→실패 high 재시도 약 $0.17·97%</td><td>약 40%↓ (Anthropic 측정) · 추론 토큰은 출력 요금</td></tr>
+<tr><td><strong>5. 배치·조회로 돌리기</strong></td><td>기다릴 수 있는 일은 Batch, 표·도구는 프롬프트에 붙이지 말고 조회</td><td>Batch 50%↓(OpenAI·Anthropic·Google)·20%↓(xAI) · OpenAI 백그라운드 2h 30%↓·8h 40%↓ · CSV 91K토큰 → 코드 실행 1/12 비용</td><td>비동기 작업 <strong>절반 이하</strong></td></tr>
+</tbody>
+</table></div>
+
+<h2>1. 2026년 12월 API 토큰 단가는 얼마나 차이 나나요?</h2>
+<p>토큰 절약을 이야기하기 전에, 같은 100만 토큰이라도 모델에 따라 얼마나 차이가 나는지부터 봐야 합니다. 아래는 2026년 12월 28일 각사 공식 가격표의 <strong>표준(Short context) 단가</strong>입니다. 캐시 입력은 프롬프트 캐시로 재사용한 토큰, Batch는 비동기 배치 할인 단가입니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>모델(회사)</th>
+<th>입력</th>
+<th>출력</th>
+<th>캐시 입력</th>
+<th>Batch</th>
+<th>성격·비고</th>
+</tr>
+<tr><td>GPT-6.3 Astra (OpenAI)</td><td>$8</td><td>$40</td><td>$0.40</td><td>$4 / $20</td><td>최상위 추론 · 272K 초과 시 $16/$60</td></tr>
+<tr><td>GPT-6.2 Sol (OpenAI)</td><td>$2</td><td>$10</td><td>$0.10</td><td>$1 / $5</td><td>일상·코딩·에이전트</td></tr>
+<tr><td>GPT-6.1 Terra (OpenAI)</td><td>$1</td><td>$5</td><td>$0.05</td><td>$0.50 / $2.50</td><td>초안·중간 난이도</td></tr>
+<tr><td>GPT-6 Luna (OpenAI)</td><td>$0.10</td><td>$0.50</td><td>$0.01</td><td>$0.05 / $0.25</td><td>분류·추출·대량 처리</td></tr>
+<tr><td>Claude Fable 5.2 (Anthropic)</td><td>$8</td><td>$40</td><td>$0.20</td><td>$4 / $20</td><td>최상위 · 캐시 읽기 0.025×</td></tr>
+<tr><td>Claude Opus 5.6 (Anthropic)</td><td>$4</td><td>$20</td><td>$0.20</td><td>$2 / $10</td><td>에이전트 코딩·지식 작업</td></tr>
+<tr><td>Claude Sonnet 5.6 (Anthropic)</td><td>$2</td><td>$10</td><td>$0.10</td><td>$1 / $5</td><td>속도·품질 균형</td></tr>
+<tr><td>Claude Haiku 5.5 (Anthropic)</td><td>$0.10</td><td>$0.50</td><td>$0.01</td><td>$0.05 / $0.25</td><td>분류·라우팅 · 100K 초과 시 5배($0.50/$2.50)</td></tr>
+<tr><td>Gemini 4 Carbon (Google)</td><td>$4</td><td>$20</td><td>$0.20</td><td>50%↓</td><td>최상위 추론 · thinking 토큰 출력 포함</td></tr>
+<tr><td>Gemini 4 Neon (Google)</td><td>$3</td><td>$15</td><td>$0.15</td><td>50%↓</td><td>1M 컨텍스트 · 무료 등급 없음</td></tr>
+<tr><td>Gemini Helium / Hydrogen (Google)</td><td>$1.50</td><td>$7.50</td><td>$0.075</td><td>50%↓</td><td>고빈도·서브에이전트 · Helium은 무료 등급 있음</td></tr>
+<tr><td>Gemini 3.5 Flash-Lite (Google)</td><td>$0.30</td><td>$2.50</td><td>$0.03</td><td>$0.15 / $1.25</td><td>문서 파싱·고처리량 · 명시적 캐시 저장 별도</td></tr>
+<tr><td>grok-4.7 (xAI)</td><td>$2</td><td>$6</td><td>$0.50</td><td>$1.60 / $4.80</td><td>500K 컨텍스트 · 200K 이상 $4/$12</td></tr>
+<tr><td>grok-4.3 (xAI)</td><td>$1.25</td><td>$2.50</td><td>$0.20</td><td>$1.00 / $2.00</td><td>1M 컨텍스트</td></tr>
+</tbody>
+</table></div>
+
+<p><strong>표에서 읽을 세 가지:</strong> ① 같은 회사 안에서도 최저가 모델과 최상위 모델의 입력 단가 차이가 <strong>32~80배</strong>입니다(GPT-6 Luna $0.10 ↔ GPT-6.3 Astra $8, Gemini 3.5 Flash-Lite $0.30 ↔ Carbon $4, Haiku 5.5 $0.10 ↔ Fable 5.2 $8). ② 캐시 입력은 일반 입력의 <strong>5~10%</strong> 수준입니다(GPT-6.3 Astra $0.40, Opus 5.6·Sonnet 5.6 $0.20·$0.10, Gemini 4 Neon $0.15). ③ <strong>문턱을 넘으면 요청 전체가 비싸집니다.</strong> OpenAI는 입력 272K 초과 시 그 요청의 모든 토큰에 Long 요금(예: Astra $8→$16/$40→$60), Grok은 200K부터 두 배($2→$4/$6→$12), Claude Haiku 5.5는 100K 초과 시 5배($0.10→$0.50/$0.50→$2.50)입니다.</p>
+
+<h2>2. 팁 1 — 프롬프트는 “고정 → 변동” 순서로 쌓으세요 (캐시 친화 구조)</h2>
+<p>프롬프트 캐시는 <strong>접두사(prefix)가 바이트 단위로 같을 때</strong>만 적중합니다. OpenAI는 hidden system → tools → developer 메시지 → 컨텍스트(대화·도구 결과) → 새 메시지 순서로 접두사가 이어지고, Anthropic은 tools → system → messages 순서의 앞부분부터 <code>cache_control</code> 지점까지가 캐시 대상입니다. 그래서 <strong>매 요청 바뀌지 않는 것(역할·규칙·참고 문서·예시·도구 정의)은 맨 앞에, 바뀌는 것(질문·오늘 날짜·진행 상태)은 맨 뒤에</strong> 두는 것만으로 캐시 적중률이 달라집니다.</p>
+
+<h3>나쁜 구조 vs 좋은 구조</h3>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>구분</th>
+<th>나쁜 예 (캐시가 매번 깨짐)</th>
+<th>좋은 예 (캐시 적중)</th>
+</tr>
+<tr><td><strong>맨 앞</strong></td><td>“오늘은 2026-12-28 20:41, 진행률 3/10입니다. 너는 …” — 날짜·상태가 시스템 맨 앞에</td><td>역할·규칙·말투·출력 형식·참고 문서·도구 정의를 <strong>한 글자도 바꾸지 않고</strong> 고정</td></tr>
+<tr><td>중간</td><td>매번 요약을 다시 붙이거나 도구 목록을 수정</td><td>대화 이력·도구 결과는 그대로 유지(쌓이는 순서 그대로)</td></tr>
+<tr><td><strong>맨 뒤</strong></td><td>질문만 덩그러니</td><td>이번 요청·오늘 날짜·상태 값·가변 옵션을 <strong>맨 끝</strong>에 붙임</td></tr>
+</tbody>
+</table></div>
+
+<p><strong>실전 규칙 4가지:</strong></p>
+<ul>
+<li><strong>바뀌는 값은 맨 뒤로.</strong> Anthropic 측정에서는 25토큰짜리 상태 줄을 시스템 프롬프트 맨 앞에 두자 매 요청이 대화 전체를 캐시 쓰기했고, 같은 줄을 사용자 메시지 끝으로 옮기자 캐시 읽기가 유지됐습니다.</li>
+<li><strong>반복 지시는 developer 메시지에.</strong> OpenAI GPT-6.2(Astra·Sol) 이상은 최상위 <code>instructions</code>를 input 뒤에 붙여 캐시 대상에서 빼고 매 요청 비캐시 입력으로 과금합니다. 반복되는 지시는 <code>input</code> 맨 앞 developer 메시지에 넣어야 캐시됩니다.</li>
+<li><strong>도구 정의는 자주 바꾸지 않기.</strong> tools 이름·설명·스키마·순서가 바뀌면 그 뒤 접두사가 전부 무효화됩니다. tool이 많다면 Anthropic의 <code>defer_loading</code>·tool search로 자주 쓰는 3~5개만 항상 로드하세요(도구 502개를 전부 로드하면 비용이 카탈로그 크기에 비례해 늘었고, 지연 로딩에서는 일정했습니다).</li>
+<li><strong>모델·effort·출력 형식 변경은 대화 경계에서.</strong> 같은 대화 중에 effort·thinking·system·tools·출력 형식을 바꾸면 캐시가 무효화됩니다. Anthropic은 top-level effort 변경이 per-message effort 변경보다 20~40배, 시스템 프롬프트 편집이 중간 system 메시지보다 25~50배 비쌌다고 측정했습니다.</li>
+</ul>
+
+<h2>3. 팁 2 — 상위 모델은 '최종'에만: 4단계 모델 라우팅</h2>
+<p>모델을 하나만 고르는 대신, <strong>작업을 단계로 쪼개 단계마다 다른 단가의 모델을 붙이는 것</strong>이 가장 큰 절감 레버입니다. Anthropic 공식 가이드도 “가장 비싼 모델은 규모가 커지면 과하고, 가장 싼 모델은 품질이 모자란다 → 요청마다 모델·effort·구조를 고른다”고 설명하며, 비용은 <strong>토큰당 단가가 아니라 완료된 작업당 비용(cost per completed task)</strong>으로 비교하라고 권합니다.</p>
+
+<figure><img src="../../assets/ai-token-stage.jpg" width="1200" height="720" alt="탐색·초안·검수·최종 4단계 모델 라우팅 지도 — GPT-6 Luna·GPT-6.1 Terra·Claude Sonnet 5.6·GPT-6.3 Astra 역할 분담" loading="lazy" decoding="async"></figure>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>단계</th>
+<th>맡기는 일</th>
+<th>추천 모델(예시)</th>
+<th>입력/출력 단가</th>
+<th>왜 이 모델인가</th>
+</tr>
+<tr><td><strong>① 탐색·분류</strong></td><td>문의 유형 분류, 키워드 추출, 라우팅 판단, 짧은 요약</td><td>GPT-6 Luna · Claude Haiku 5.5 · Gemini 3.5 Flash-Lite</td><td>$0.10~$0.30 / $0.50~$2.50</td><td>답이 짧고 검증이 쉬움. Haiku 5.5는 GPQA Diamond 85%로 Opus 5.5(91%)와 정확도 차이는 작고 정답당 비용은 약 1/20(Anthropic 측정)</td></tr>
+<tr><td><strong>② 초안 작성</strong></td><td>긴 문서 초안, 데이터 정리, 1차 번역, 코드 뼈대</td><td>GPT-6.1 Terra · Claude Sonnet 5.6 · Gemini Helium · grok-4.7</td><td>$1~$2 / $5~$10</td><td>토큰 소비가 가장 많은 구간 — 여기를 최상위에서 중간 티어로 내리는 것만으로 입력 단가 4~8배↓</td></tr>
+<tr><td><strong>③ 검수·교정</strong></td><td>사실 확인, 표·수치 대조, 누락 점검, 형식 검증</td><td>Claude Sonnet 5.6 · GPT-6.2 Sol</td><td>$2 / $10</td><td>초안보다 입력이 짧고 판단이 중요. 검수 기준(체크리스트)을 고정 프리픽스로 캐시</td></tr>
+<tr><td><strong>④ 최종 확정</strong></td><td>최종 품질 판단, 어려운 추론, 결과물 직전 윤문</td><td>GPT-6.3 Astra · Claude Opus 5.6 · Gemini 4 Carbon</td><td>$4~$8 / $20~$40</td><td>토큰 수를 줄여서 상위 모델에 보내는 것이 포인트. 전체 작업 중 가장 무거운 10%만 여기로</td></tr>
+</tbody>
+</table></div>
+
+<p><strong>라우팅을 시작하는 현실적인 순서</strong>(Anthropic 공식 가이드 권장): ① 지금 쓰는 모델에서 <strong>effort를 low로 낮춰</strong> 품질을 보고 ② 결과를 검사할 방법(테스트·체크리스트)이 있으면 <strong>low로 전부 돌리고 실패한 것만 high로 재시도</strong> ③ 그래도 약한 부분만 <strong>상위 모델을 '어드바이저'로 불러 쓰기</strong> ④ 너무 길어 컨텍스트를 넘는 작업은 <strong>나눠서 저가 모델에 넘기기</strong>. 새 모델로 갈아탈 때는 토큰당 단가가 아니라 <strong>완료된 작업당 비용</strong>으로 비교하세요 — 상위 모델은 적은 토큰으로 끝내 단가 차이를 상쇄할 수 있고, 저가 모델은 실패한 재시도 비용까지 더해집니다.</p>
+
+<h2>4. 팁 3 — 캐시 수명(TTL)과 캐시를 깨는 습관</h2>
+<p>캐시는 영원히 남지 않습니다. 회사마다 기본 수명과 쓰기 요금이 다르므로 <strong>대화 리듬에 맞는 TTL</strong>을 골라야 합니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>회사</th>
+<th>기본(짧은) TTL</th>
+<th>긴 TTL</th>
+<th>이럴 때 고르세요</th>
+</tr>
+<tr><td><strong>OpenAI</strong></td><td>30분 · 쓰기 1.25×</td><td>12시간 · 쓰기 2.5× (Responses API)</td><td>같은 대화·에이전트 단계가 몇 분~30분 간격이면 30분 기본 / 안정된 지침·참고자료를 긴 간격으로 재사용하면 12시간</td></tr>
+<tr><td><strong>Anthropic</strong></td><td>5분 · 쓰기 1.25× (히트 시 무료 연장)</td><td>1시간 · 쓰기 2×</td><td>5분 캐시는 <strong>1회 읽으면 이득</strong>(1.25+0.1=1.35× vs 2×), 1시간 캐시는 <strong>2회 읽으면 이득</strong>. 20번 중 1번 이상이 5분~1시간 사이 간격이면 1시간 TTL이 유리</td></tr>
+<tr><td><strong>Google Gemini</strong></td><td>implicit(암시적) 캐시 · 읽기 0.05×(95%↓)</td><td>2027-01-12부터 쓰기 1.25× 도입 예정, 기본 최소 TTL 5분</td><td>Carbon·Neon은 explicit 캐시 미지원(implicit only) · 3.5 Flash-Lite 등 일부는 명시적 캐시 저장 $1.00/1M토큰·시간 별도</td></tr>
+<tr><td><strong>xAI Grok</strong></td><td>캐시 읽기 $0.50 (grok-4.7 입력 $2의 25%)</td><td>—</td><td>프롬프트 캐시 할인이 입력·출력에 비해 상대적으로 작아, 캐시보다 모델 라우팅·배치가 먼저</td></tr>
+</tbody>
+</table></div>
+
+<h3>캐시를 깨는 변경 — 이것만 피해도 적중률이 오릅니다</h3>
+<ul>
+<li><strong>모델 바꾸기</strong> — 모델마다 캐시가 따로입니다. 같은 대화라도 중간에 모델을 바꾸면 캐시가 새로 쓰입니다.</li>
+<li><strong>system·tools·출력 형식 수정</strong> — 접두사 어디든 바뀌면 그 뒤 전부 무효화. 바꿔야 하면 압축(compaction) 직후 첫 요청처럼 자연스러운 경계에서.</li>
+<li><strong>effort·thinking·speed 설정 변경</strong> — 대화 중에는 top-level 설정 대신 대화 중간 system 메시지·per-message effort를 씁니다(비용 20~40배 차이).</li>
+<li><strong>앞부분에 타임스탬프·상태 줄</strong> — 매 요청 바뀌는 값은 맨 끝 사용자 메시지에.</li>
+</ul>
+
+<h3>절감 예시 — 50,000토큰 고정 프리픽스를 20번 재사용하면 (입력 비용만)</h3>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>모델</th>
+<th>캐시 없음(20회)</th>
+<th>캐시 있음(쓰기 1회 + 읽기 19회)</th>
+<th>절감률</th>
+</tr>
+<tr><td>GPT-6.3 Astra</td><td>20×50K×$8/M = <strong>$8.00</strong></td><td>쓰기 50K×$10/M $0.50 + 읽기 19×50K×$0.40/M $0.38 = <strong>$0.88</strong></td><td><strong>89.0%</strong></td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>20×50K×$2/M = <strong>$2.00</strong></td><td>쓰기 50K×$2.50/M $0.125 + 읽기 19×50K×$0.10/M $0.095 = <strong>$0.22</strong></td><td><strong>89.0%</strong></td></tr>
+<tr><td>Claude Opus 5.6</td><td>20×50K×$4/M = <strong>$4.00</strong></td><td>쓰기 50K×$5/M $0.25 + 읽기 19×50K×$0.20/M $0.19 = <strong>$0.44</strong></td><td><strong>89.0%</strong></td></tr>
+<tr><td>Gemini 4 Neon</td><td>20×50K×$3/M = <strong>$3.00</strong></td><td>첫 요청 $0.15(implicit, 쓰기 할증 없음) + 읽기 19×50K×$0.15/M $0.1425 = <strong>$0.2925</strong></td><td><strong>90.3%</strong></td></tr>
+</tbody>
+</table></div>
+<p>계산 기준: 1M = 1,000,000토큰, Short context 표준 단가, 출력 토큰 제외. <strong>한 번 쓰고 한 번만 읽어도</strong> 이득입니다(1.25+0.1=1.35× vs 캐시 없이 2×). 단, 한 번도 재사용하지 않으면 쓰기 할증 1.25~2×만 내게 됩니다.</p>
+
+<h2>5. 팁 4 — 생각(추론) 토큰과 출력 길이부터 줄이세요</h2>
+<p>요즘 모델은 답을 쓰기 전에 <strong>보이지 않는 추론(thinking·reasoning) 토큰</strong>을 생성합니다. 이 토큰은 <strong>출력 토큰 요금으로 청구</strong>됩니다 — OpenAI는 reasoning 토큰을 출력 토큰으로 과금하고, Gemini 가격표는 “출력 가격(thinking 토큰 포함)”, xAI도 reasoning 토큰을 출력으로 과금합니다. 즉 effort·thinking 설정만 낮춰도 입력보다 비싼 출력 요금이 먼저 줄어듭니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>effort 설정(Opus 5.5)</th>
+<th>해결률</th>
+<th>작업당 비용</th>
+<th>해석</th>
+</tr>
+<tr><td>low</td><td>87.4%</td><td>$0.11</td><td>가장 쌈 · 실패한 것만 재시도할 때 출발점</td></tr>
+<tr><td>medium (기본)</td><td>92.8%</td><td>$0.21</td><td>기본값 · 대부분의 작업</td></tr>
+<tr><td>high</td><td>95.3%</td><td>$0.29</td><td>어려운 작업 · 실패 재시도용</td></tr>
+<tr><td>xhigh</td><td>96.7%</td><td>$0.74</td><td>비용 2.5배 · 명확한 이득 있을 때만</td></tr>
+<tr><td><strong>low → 실패만 high 재시도</strong></td><td>약 97%</td><td><strong>약 $0.17</strong></td><td>전부 high($0.29·95.3%)보다 싸면서 통과율은 약간 높음 — <strong>약 40%↓</strong></td></tr>
+</tbody>
+</table></div>
+<p>출처: Anthropic 공식 가이드의 SWE-bench Pro subset 측정(2026-12-28 확인). 단, “결과를 검사할 방법”이 있어야 이 정책이 통합니다. 검사기가 잘못된 결과를 통과시키면 실패가 그대로 나갑니다.</p>
+
+<ul>
+<li><strong>답을 짧게 요청하세요.</strong> 출력 토큰은 입력의 5배 단가(Haiku 5.5·Sonnet 5.6·Opus 5.6·Fable 5.2)이고, 에이전트 루프에서는 모델이 쓴 답이 다음 턴 입력으로 다시 들어가 또 과금됩니다. “두 줄로”처럼 출력 형식을 고정하는 것만으로 누적 비용이 줄어듭니다.</li>
+<li><strong>옛 모델용 지시를 지우세요(프롬프트 감사).</strong> “두 번 검증”, “최대한 자세히”, 수동 단계별 스크래치패드 같은 문구는 새 모델이 그대로 따르면서 도구 호출·출력만 늘립니다. Anthropic은 이 지시를 지웠을 때 더 싸면서 더 정확해졌다고 밝혔습니다.</li>
+<li><strong>max_tokens는 상한일 뿐 경제화 장치가 아닙니다.</strong> 상한에 걸려 잘린 시도도 토큰은 청구됩니다. 에이전트 작업이면 Claude는 64,000(최대 128,000), OpenAI는 추론용으로 최소 25,000토큰 여유를 두라고 안내합니다. GPT-6.3 Astra는 <code>reasoning.effort</code>에 <code>none</code>을 지원하지 않고 기본이 <code>medium</code>입니다.</li>
+<li><strong>컨텍스트 문턱을 넘지 마세요.</strong> OpenAI 272K 초과 시 그 요청 전체 Long 요금, Grok 200K부터 두 배, Haiku 5.5는 100K 초과 시 5배. Anthropic은 Haiku 5.5에서 100K를 넘기 전에 압축(compaction)하라고 권하며, 압축 트리거를 150,000(기본)에서 90,000으로 낮추자 요청당 비용이 70% 줄었다고 측정했습니다.</li>
+</ul>
+
+<h2>6. 팁 5 — 기다릴 수 있는 일은 Batch·백그라운드, 표·자료는 '조회'로</h2>
+<p>사람이 바로 답을 기다리지 않는 요청(야간 평가, 대량 분류, 정기 리포트, 백필)은 비동기로 보내는 것만으로 단가가 내려갑니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>수단</th>
+<th>할인</th>
+<th>완료 창·한도</th>
+<th>주의점</th>
+</tr>
+<tr><td><strong>OpenAI Batch</strong></td><td><strong>50%↓</strong></td><td>24시간 창 · 배치당 50,000건/200MB</td><td>24시간 안에 못 끝나면 만료(완료된 것만 과금) · Batch/Background rate limit 공유</td></tr>
+<tr><td><strong>OpenAI 백그라운드</strong></td><td>2시간 <strong>30%↓</strong> · 8시간 <strong>40%↓</strong></td><td>GPT-6.3 Astra·6.2 Astra·6.2 Sol·6.1 Terra·6 Luna</td><td>Standard 처리에서만 할인 · 백그라운드 캐시는 일반 요청과 공유되지 않음</td></tr>
+<tr><td><strong>Anthropic Batch</strong></td><td><strong>50%↓</strong></td><td>대부분 1시간 내 · 최대 24시간 · 100,000건/256MB</td><td>결과 29일 보관 · 프롬프트 캐싱과 중첩 가능(캐시 히트는 30~98% best-effort → 1시간 캐시 권장)</td></tr>
+<tr><td><strong>Google Batch</strong></td><td><strong>50%↓</strong></td><td>유료 등급 기능</td><td>예: Gemini 3.5 Flash-Lite 배치 $0.15/$1.25</td></tr>
+<tr><td><strong>xAI Batch</strong></td><td><strong>20%↓</strong></td><td>대부분 24시간 내</td><td>모든 토큰 종류 할인(입력·출력·캐시·추론) · 예: grok-4.7 $1.60/$4.80</td></tr>
+</tbody>
+</table></div>
+
+<p><strong>표·파일은 프롬프트에 붙이지 말고 조회하세요.</strong> Anthropic 측정에서 1,862행짜리 CSV를 프롬프트에 붙이면 요청마다 약 91,000 입력 토큰이 들었고 25개 집계 질문 중 7개만 맞았습니다. 같은 표를 Files API로 올리고 코드 실행으로 조회하면 25개를 모두 맞히면서 비용은 약 <strong>1/12</strong>로 줄었습니다. 같은 원리로, 웹 페이지 본문 대신 필요한 부분만 불러오고(동적 필터링), 이미지는 해상도를 맞추고, MCP 도구는 쓰는 것만 로드하세요.</p>
+
+<h2>7. 절감 예시 — 월 1,000건 워크플로라면 얼마가 되나요?</h2>
+<p>가정: 월 1,000건, 건당 입력 30,000토큰(고정 지침·참고자료 25,000 + 이번 요청 5,000), 출력 2,000토큰. 아래는 공식 단가로 계산한 <strong>자체 추정</strong>이며 실제 작업 내용·캐시 적중률에 따라 달라집니다.</p>
+
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<th>방식</th>
+<th>건당 비용</th>
+<th>월 비용</th>
+<th>기준 대비</th>
+</tr>
+<tr><td><strong>A. 전부 GPT-6.3 Astra</strong> (캐시 없음)</td><td>30K×$8/M $0.24 + 출력 2K×$40/M $0.08 = <strong>$0.320</strong></td><td><strong>$320</strong></td><td>기준</td></tr>
+<tr><td><strong>B. Astra + 캐시</strong> (고정 25K)</td><td>읽기 25K×$0.40/M $0.01 + 변동 5K×$8/M $0.04 + 출력 $0.08 + 쓰기 분담 $0.025 = <strong>$0.155</strong></td><td><strong>$155</strong></td><td>51.6%↓</td></tr>
+<tr><td><strong>C. 4단계 라우팅</strong> (캐시 없음)</td><td>① Luna $0.0003 ② Terra 30K/2K $0.04 ③ Sonnet 5.6 8K/1K $0.026 ④ Astra 6K/1K $0.088 = <strong>$0.154</strong></td><td><strong>$154</strong></td><td>51.8%↓</td></tr>
+<tr><td><strong>D. 라우팅 + 캐시</strong> (초안 25K 캐시)</td><td>②′ Terra 캐시 $0.0163 + 쓰기 분담 $0.0031 = $0.0194 → 합계 <strong>$0.134</strong></td><td><strong>$134</strong></td><td><strong>58.2%↓</strong></td></tr>
+</tbody>
+</table></div>
+<p><strong>표 읽는 법:</strong> 캐시는 “같은 프리픽스를 반복할 때”, 라우팅은 “단계를 나눌 수 있을 때” 각각 절반 가까이 줄입니다. 둘을 같이 쓰면 1/3 수준까지 내려갑니다. 여기에 Batch(기다릴 수 있는 작업)를 얹으면 최대 50%를 더 줄일 수 있습니다. B의 쓰기 분담은 30분 캐시 창을 10건당 한 번 새로 쓴다고 가정한 값입니다.</p>
+
+<h2>8. 이런 경우에는 이 방법을 쓰지 마세요 (비추천·주의 조건)</h2>
+<ul>
+<li><strong>한 번 쓰고 다시 안 쓰는 1회성 요청</strong> — 캐시 쓰기 할증 1.25~2×만 내고 끝납니다. 프리픽스를 다시 읽을 계획이 없으면 캐시를 끄세요.</li>
+<li><strong>프롬프트 앞부분이 매 요청 바뀌는 경우</strong> — 날짜·사용자 상태·세션 정보를 맨 앞에 두면 캐시 적중률이 0에 가깝습니다. 맨 뒤로 옮기기 전에는 캐시 효과를 기대하지 마세요.</li>
+<li><strong>접두사가 너무 짧은 경우</strong> — OpenAI는 GPT-5.6 이상에서 최소 1,024토큰부터 캐시합니다. 짧은 프롬프트는 대상이 아닙니다.</li>
+<li><strong>실시간 응답이 필요한 작업에 Batch 사용</strong> — Batch는 24시간 창이고, 다 못 끝나면 만료됩니다. 사용자가 기다리는 요청은 동기 경로로 보내세요.</li>
+<li><strong>최종 판단을 저가 모델 하나로만 돌리는 경우</strong> — 실패한 작업도 토큰은 청구되고 재시도·오류 비용이 붙습니다. 비싼 모델의 “토큰당 단가”만 보고 바꾸면 완료된 작업당 비용이 더 커질 수 있습니다. 어려운 10%를 위한 상위 모델·어드바이저를 남겨 두세요.</li>
+<li><strong>문턱을 넘긴 컨텍스트를 그대로 보내는 경우</strong> — OpenAI 272K·Grok 200K·Haiku 5.5 100K를 넘기면 요청 전체 단가가 뛰어 있습니다. 넘기 전에 요약·압축하거나 나눠 보내세요.</li>
+<li><strong>검사기 없이 “low로 돌리고 실패만 재시도”</strong> — 통과 기준이 부실하면 틀린 결과를 그대로 내보내게 됩니다. 테스트·체크리스트·검수 단계가 있을 때만 쓰세요.</li>
+<li><strong>Batch 안에서 5분 캐시만 기대하는 경우</strong> — 배치는 5분보다 오래 걸리기 쉽습니다. Anthropic은 배치에 1시간 캐시를 쓰라고 권합니다.</li>
+</ul>
+
+<h2>9. 자주 묻는 질문 (FAQ)</h2>
+<div class="qa"><h3>Q. 프롬프트 캐시는 어떻게 켜나요?</h3><p>OpenAI는 자동입니다. GPT-5.6 이상 모델에서 1,024토큰 이상 접두사를 첫 요청이 쓰고 다음 요청이 같은 접두사를 읽습니다. Anthropic은 <code>cache_control</code>을 요청 상단에 두는 자동 캐싱이나 개별 블록에 명시적 브레이크포인트를 둡니다. Google Gemini 4 Carbon·Neon은 explicit 캐시 없이 implicit 캐시(읽기 0.05×)만 지원하고, 3.5 Flash-Lite 등은 명시적 캐시 저장($1.00/1M 토큰·시간)을 쓸 수 있습니다.</p></div>
+<div class="qa"><h3>Q. 캐시로 실제로 얼마나 아끼나요?</h3><p>50,000토큰 고정 프리픽스를 20번 재사용하면 GPT-6.3 Astra는 $8.00 → $0.88(89%↓), Claude Sonnet 5.6은 $2.00 → $0.22(89%↓), Gemini 4 Neon은 $3.00 → $0.2925(90.3%↓)입니다. 한 번 쓰고 한 번만 읽어도 1.25+0.1=1.35×로 캐시 없이 두 번(2×)보다 쌉니다.</p></div>
+<div class="qa"><h3>Q. 배치 API는 얼마나 싸고 언제 쓰나요?</h3><p>OpenAI·Anthropic·Google은 50%, xAI는 20% 할인입니다. OpenAI는 24시간 창·배치당 50,000건, Anthropic은 대부분 1시간 내·최대 24시간·100,000건 및 256MB, Gemini는 유료 등급에서 50% 절감입니다. 사람이 즉시 기다리지 않는 야간 평가·대량 분류·정기 리포트에 쓰고, 실시간 요청은 동기 경로에 두세요. OpenAI는 Batch 대신 2시간(30%↓)·8시간(40%↓) 백그라운드 창도 제공합니다.</p></div>
+<div class="qa"><h3>Q. 모델 라우팅은 어떻게 시작하나요?</h3><p>① 분류·추출은 GPT-6 Luna($0.10/$0.50)나 Claude Haiku 5.5($0.10/$0.50) 같은 최저가 모델로 ② 긴 초안은 GPT-6.1 Terra($1/$5)·Claude Sonnet 5.6($2/$10)·Gemini Helium($1.50/$7.50)으로 ③ 검수는 Sonnet 5.6·GPT-6.2 Sol로 ④ 최종 판단만 GPT-6.3 Astra($8/$40)·Opus 5.6($4/$20)·Gemini 4 Carbon($4/$20)으로 보냅니다. 시작은 지금 모델에서 effort를 low로 낮춰 보고 실패한 것만 high로 재시도하는 순서가 쉽습니다.</p></div>
+<div class="qa"><h3>Q. 생각(추론) 토큰도 요금이 나가나요?</h3><p>네. OpenAI는 reasoning 토큰을 출력 토큰으로 과금하고, Gemini 가격표는 출력 가격에 thinking 토큰이 포함된다고 표시하며, xAI도 reasoning 토큰을 출력으로 과금합니다. Anthropic도 thinking이 max_tokens에 포함되고 출력 요금이 붙습니다. 그래서 effort·thinking 설정과 “짧게 답하기” 지시가 입력 최적화보다 먼저 효과를 냅니다.</p></div>
+
+<h2>10. 정리 — 3줄</h2>
+<p>① 프롬프트는 <strong>고정(지침·문서·도구)을 맨 앞에, 변동(질문·날짜·상태)을 맨 뒤에</strong> 두고 캐시로 읽히게 하세요 — 5만 토큰 20회 예시 $8.00 → $0.88. ② <strong>탐색은 Luna/Haiku, 초안은 Terra/Sonnet, 검수는 Sonnet/Sol, 최종만 Astra/Opus/Carbon</strong>으로 나누고, effort는 low로 돌린 뒤 실패만 high로 재시도하세요. ③ <strong>기다릴 수 있는 일은 Batch(50%↓)</strong>로, 표·자료는 프롬프트에 붙이지 말고 조회로 처리하세요.</p>
+
+<p>관련 글: <a href="../ai-subscription-plans-comparison-guide/">ChatGPT · Claude · Gemini · Grok 요금제·토큰·강점 실전 비교 — 2026년 12월 말 한국 가격·무료 한도·한 개만 고르는 법</a> · <a href="../multi-ai-collaboration-guardrails-guide/">AI가 추천한 대로 승인하다 방향을 잃지 않는 법 — Codex · Claude Code · Antigravity 비교 기준과 실전 통제 가이드</a> · <a href="../chatgpt-codex-intel-mac-support-end/">인텔 맥 ChatGPT 지원, 2027년 1월 15일 종료 — 계속 쓸 수 있는지와 상황별 대처 총정리</a></p>
+
+    <section class="caveat" aria-label="비추천 대상">
+      <h2>이런 경우에는 비추천합니다</h2>
+      <ul>
+        <li><strong>한 번 쓰고 다시 안 쓰는 1회성 요청</strong> — 캐시 쓰기 할증 1.25~2×만 내고 끝납니다.</li>
+        <li><strong>프롬프트 앞부분이 매 요청 바뀌는 경우</strong>(날짜·상태를 맨 앞에) — 캐시 적중률이 0에 가깝습니다.</li>
+        <li><strong>접두사가 1,024토큰 미만</strong>(OpenAI GPT-5.6 이상 기준) — 캐시 대상이 아닙니다.</li>
+        <li><strong>실시간 응답이 필요한 작업에 Batch 사용</strong> — 24시간 창이고 다 못 끝나면 만료됩니다.</li>
+        <li><strong>최종 판단을 저가 모델 하나로만</strong> — 실패·재시도 비용까지 더하면 완료된 작업당 비용이 커질 수 있습니다.</li>
+        <li><strong>272K(OpenAI)·200K(Grok)·100K(Haiku 5.5) 문턱을 넘긴 컨텍스트</strong> — 요청 전체 단가가 뜁니다.</li>
+        <li><strong>검사기 없이 “low로 돌리고 실패만 재시도”</strong> — 통과 기준이 부실하면 틀린 결과를 그대로 내보냅니다.</li>
+        <li><strong>Batch에서 5분 캐시만 기대</strong> — Anthropic은 배치에 1시간 캐시를 권합니다.</li>
+      </ul>
+    </section>
+
+    <section class="sources" aria-label="출처와 기준일">
+      <h2>출처와 기준일</h2>
+      <p class="verified"><strong>기준일: 2026-12-28 확인.</strong> 이 글의 수치·가격·요금은 모두 위 확인일 시점의 공식 자료·공개 판매가 기준이며, 판매처·요금제·지원 범위는 이후 바뀔 수 있습니다.</p>
+      <ul>
+        <li>OpenAI — API Pricing (2026-12-28 확인) · <a href="https://developers.openai.com/api/docs/pricing" rel="noopener">developers.openai.com/api/docs/pricing</a></li>
+        <li>OpenAI — Prompt caching (2026-12-28 확인) · <a href="https://developers.openai.com/api/docs/guides/prompt-caching" rel="noopener">developers.openai.com/api/docs/guides/prompt-caching</a></li>
+        <li>OpenAI — Batch API (2026-12-28 확인) · <a href="https://developers.openai.com/api/docs/guides/batch" rel="noopener">developers.openai.com/api/docs/guides/batch</a></li>
+        <li>OpenAI — Background mode (2026-12-28 확인) · <a href="https://developers.openai.com/api/docs/guides/background" rel="noopener">developers.openai.com/api/docs/guides/background</a></li>
+        <li>OpenAI — Reasoning models (2026-12-28 확인) · <a href="https://developers.openai.com/api/docs/guides/reasoning" rel="noopener">developers.openai.com/api/docs/guides/reasoning</a></li>
+        <li>Anthropic — Pricing (2026-12-28 확인) · <a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">platform.claude.com/docs/en/about-claude/pricing</a></li>
+        <li>Anthropic — Prompt caching (2026-12-28 확인) · <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" rel="noopener">platform.claude.com/docs/en/build-with-claude/prompt-caching</a></li>
+        <li>Anthropic — Batch processing (2026-12-28 확인) · <a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" rel="noopener">platform.claude.com/docs/en/build-with-claude/batch-processing</a></li>
+        <li>Anthropic — Optimizing for cost and intelligence (2026-12-28 확인) · <a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence" rel="noopener">platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence</a></li>
+        <li>Google — Gemini Developer API pricing (2026-12-28 확인) · <a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener">ai.google.dev/gemini-api/docs/pricing</a></li>
+        <li>Google — Gemini 3.5 Flash-Lite (2026-12-28 확인) · <a href="https://aistudio.google.com/docs/models/gemini-3.5-flash-lite" rel="noopener">aistudio.google.com/docs/models/gemini-3.5-flash-lite</a></li>
+        <li>xAI — API Pricing (2026-12-28 확인) · <a href="https://docs.grok.com/developers/pricing" rel="noopener">docs.grok.com/developers/pricing</a></li>
+      </ul>
+      <p class="verified">이 글은 제휴 링크가 없는 순수 정보형 글이며, 모든 단가·할인·캐시 배수는 2026년 12월 28일 각사 공식 가격표·문서 확인값입니다. 절감 예시는 표준(Short context) 단가와 본문에 밝힌 가정으로 계산한 자체 산출이며 실제 청구액은 사용량·캐시 적중률·세금에 따라 달라집니다. 이미지는 자체 제작 그래픽 카드(인물·로고 없음)입니다.</p>
+    </section>
+
+    <nav class="related" aria-label="관련 글">
+      <h2>함께 보면 좋은 글</h2>
+      <div class="cards">
+        <a class="card" href="../ai-subscription-plans-comparison-guide/">
+          <img src="../../assets/ai-subscription-cover.jpg" width="1200" height="675" alt="ChatGPT·Claude·Gemini·Grok 네 AI 구독 요금제를 한국 결제가 기준으로 나란히 비교한 커버 이미지 — AI 구독 4개 다 결제하지 마세요" loading="lazy">
+          <span class="card-body"><span class="chip">AI·테크</span><h3>ChatGPT · Claude · Gemini · Grok 요금제·토큰·강점 실전 비교 — 2026년 12월 말 한국 가격·무료 한도·한 개만 고르는 법</h3><span class="date">2026-12-28</span></span>
+        </a>
+        <a class="card" href="../multi-ai-collaboration-guardrails-guide/">
+          <img src="../../assets/multi-ai-guardrails-cover.jpg" width="1200" height="675" alt="세 에이전트의 추천이 한 방향으로 모이지 않는 모습과 승인 전 목표 한 줄 기준 — 멀티 AI 협업 가드레일 커버" loading="lazy">
+          <span class="card-body"><span class="chip">AI·테크</span><h3>AI가 추천한 대로 승인하다 방향을 잃지 않는 법 — Codex · Claude Code · Antigravity 비교 기준과 실전 통제 가이드</h3><span class="date">2026-12-27</span></span>
+        </a>
+        <a class="card" href="../chatgpt-codex-intel-mac-support-end/">
+          <img src="../../assets/intel-mac-cover.jpg" width="1200" height="675" alt="밝은 책상 위 노트북과 2027년 1월 15일 타임라인 카드 — 인텔 맥 ChatGPT·Codex 지원 종료 안내" loading="lazy">
+          <span class="card-body"><span class="chip">AI·테크</span><h3>인텔 맥 ChatGPT 지원, 2027년 1월 15일 종료 — 계속 쓸 수 있는지와 상황별 대처 총정리</h3><span class="date">2026-12-27</span></span>
+        </a>
+      </div>
+    </nav>
+
+    <section class="original" aria-label="원본 글">
+      <p>이 글은 티스토리 공개를 준비 중인 원고입니다. 공개되면 실제 티스토리 주소가 연결됩니다. 이 페이지는 AI 검색이 직접 수집·인용할 수 있도록 원문을 그대로 옮긴 국문 원본 허브입니다.</p>
+      <p class="share-note">인용 표기 예: 스펙노트 (SpecNote KR), 「AI 토큰·사용량 아끼는 실전 프롬프트 구조 &amp; 모델 라우팅 팁 5가지 — 2026년 12월 공식 단가·캐시·배치 기준」, 2026-12-28, https://rofworld-cyber.github.io/specnote-kr/posts/ai-token-saving-prompt-routing-guide/</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>스펙노트 (SpecNote KR)</strong> — 실측·공식 스펙·가격 비교 데이터 원본 허브</p>
+    <p>원본 채널: <a href="https://urpapa.tistory.com/" rel="noopener">urpapa.tistory.com</a> · <a href="https://www.youtube.com/@specnote-review" rel="noopener">YouTube @specnote-review</a> · <a href="https://specandworthlab.blogspot.com/" rel="noopener">Spec &amp; Worth Lab</a></p>
+  </div>
+</footer>
+</body>
+</html>
